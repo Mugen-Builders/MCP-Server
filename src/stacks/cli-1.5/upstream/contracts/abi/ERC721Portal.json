@@ -1,0 +1,67 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "_inputBox",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC721",
+     "name": "_token",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_dapp",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "_tokenId",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_baseLayerData",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_execLayerData",
+     "type": "bytes"
+    }
+   ],
+   "name": "depositERC721Token",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getInputBox",
+   "outputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  }
+ ],
+ "contract": "ERC721Portal",
+ "method_identifiers": {
+  "depositERC721Token(address,address,uint256,bytes,bytes)": "0x28911e83",
+  "getInputBox()": "0x00aace9a"
+ },
+ "source": "rollups_npm"
+}

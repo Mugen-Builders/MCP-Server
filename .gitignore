@@ -1,5 +1,4 @@
 .env
-.env.example
 .env.local
 .env.development.local
 .env.test.local
@@ -21,3 +20,12 @@ __pycache__/
 *.log
 .tmp-bootstrap-tests/
 .agents/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/

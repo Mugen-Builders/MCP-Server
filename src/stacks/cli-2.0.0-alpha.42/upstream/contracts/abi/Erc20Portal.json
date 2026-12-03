@@ -1,0 +1,173 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC20",
+     "name": "token",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "value",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "execLayerData",
+     "type": "bytes"
+    }
+   ],
+   "name": "depositErc20Tokens",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationForeclosed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "error",
+     "type": "bytes"
+    }
+   ],
+   "name": "ApplicationReverted",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "balanceBefore",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "balanceAfter",
+     "type": "uint256"
+    }
+   ],
+   "name": "Erc20TransferDecreasedApplicationBalance",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "Erc20TransferFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "value",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "balanceDelta",
+     "type": "uint256"
+    }
+   ],
+   "name": "Erc20TransferValueIsNotBalanceDelta",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "IllformedApplicationReturnData",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "inputBox",
+     "type": "address"
+    }
+   ],
+   "name": "InputBoxNotDeployed",
+   "type": "error"
+  }
+ ],
+ "contract": "Erc20Portal",
+ "method_identifiers": {
+  "depositErc20Tokens(address,address,uint256,bytes)": "0x766afa3a",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

@@ -1,0 +1,72 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "_inputBox",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC1155",
+     "name": "_token",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_dapp",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "_tokenId",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "_value",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_baseLayerData",
+     "type": "bytes"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_execLayerData",
+     "type": "bytes"
+    }
+   ],
+   "name": "depositSingleERC1155Token",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getInputBox",
+   "outputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  }
+ ],
+ "contract": "ERC1155SinglePortal",
+ "method_identifiers": {
+  "depositSingleERC1155Token(address,address,uint256,uint256,bytes,bytes)": "0xdec07dca",
+  "getInputBox()": "0x00aace9a"
+ },
+ "source": "rollups_npm"
+}

@@ -1,0 +1,160 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateAuthorityAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    }
+   ],
+   "name": "newAuthority",
+   "outputs": [
+    {
+     "internalType": "contract IAuthority",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newAuthority",
+   "outputs": [
+    {
+     "internalType": "contract IAuthority",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IAuthority",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "name": "AuthorityCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroEpochLength",
+   "type": "error"
+  }
+ ],
+ "contract": "AuthorityFactory",
+ "method_identifiers": {
+  "calculateAuthorityAddress(address,uint256,uint256,bytes32)": "0xe771e61b",
+  "newAuthority(address,uint256,uint256)": "0x6dbc5ab0",
+  "newAuthority(address,uint256,uint256,bytes32)": "0x75855f0d",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

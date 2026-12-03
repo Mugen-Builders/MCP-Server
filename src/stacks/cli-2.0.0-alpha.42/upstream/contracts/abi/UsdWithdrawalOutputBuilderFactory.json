@@ -1,0 +1,130 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract ISafeErc20Transfer",
+     "name": "safeErc20Transfer",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC20",
+     "name": "token",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateUsdWithdrawalOutputBuilderAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "usdWithdrawalOutputBuilderAddress",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getSafeErc20Transfer",
+   "outputs": [
+    {
+     "internalType": "contract ISafeErc20Transfer",
+     "name": "safeErc20Transfer",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC20",
+     "name": "token",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newUsdWithdrawalOutputBuilder",
+   "outputs": [
+    {
+     "internalType": "contract IUsdWithdrawalOutputBuilder",
+     "name": "usdWithdrawalOutputBuilder",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IUsdWithdrawalOutputBuilder",
+     "name": "usdWithdrawalOutputBuilder",
+     "type": "address"
+    }
+   ],
+   "name": "UsdWithdrawalOutputBuilderCreated",
+   "type": "event"
+  }
+ ],
+ "contract": "UsdWithdrawalOutputBuilderFactory",
+ "method_identifiers": {
+  "calculateUsdWithdrawalOutputBuilderAddress(address,bytes32)": "0x4583ecad",
+  "getSafeErc20Transfer()": "0x133db4a3",
+  "newUsdWithdrawalOutputBuilder(address,bytes32)": "0x294aa283",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

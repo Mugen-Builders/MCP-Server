@@ -1,0 +1,228 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_owner",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "AuthorityWithdrawalFailed",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "application",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationJoined",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IHistory",
+     "name": "history",
+     "type": "address"
+    }
+   ],
+   "name": "NewHistory",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "previousOwner",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferred",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_dapp",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_proofContext",
+     "type": "bytes"
+    }
+   ],
+   "name": "getClaim",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getHistory",
+   "outputs": [
+    {
+     "internalType": "contract IHistory",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "join",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_consensus",
+     "type": "address"
+    }
+   ],
+   "name": "migrateHistoryToConsensus",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "owner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "renounceOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IHistory",
+     "name": "_history",
+     "type": "address"
+    }
+   ],
+   "name": "setHistory",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes",
+     "name": "_claimData",
+     "type": "bytes"
+    }
+   ],
+   "name": "submitClaim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "transferOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IERC20",
+     "name": "_token",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_recipient",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "_amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "withdrawERC20Tokens",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "contract": "Authority",
+ "method_identifiers": {
+  "getClaim(address,bytes)": "0xd79a8240",
+  "getHistory()": "0xaa15efc8",
+  "join()": "0xb688a363",
+  "migrateHistoryToConsensus(address)": "0x9368a3d3",
+  "owner()": "0x8da5cb5b",
+  "renounceOwnership()": "0x715018a6",
+  "setHistory(address)": "0x159c5ea1",
+  "submitClaim(bytes)": "0xddfdfbb0",
+  "transferOwnership(address)": "0xf2fde38b",
+  "withdrawERC20Tokens(address,address,uint256)": "0xbcdd1e13"
+ },
+ "source": "rollups_npm"
+}

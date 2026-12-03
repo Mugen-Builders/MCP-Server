@@ -1,0 +1,87 @@
+{
+ "files": {
+  "upstream/cli/address-book.json": "8c1950b935fed4279ef9fef1fdd16883f66f93e42c3ce9d9a8c7061378515fd8",
+  "upstream/cli/commands.json": "b49a1c8a46585c0b9b37ccd127243fa6a460d9376b8b2bd082864dbb7ba794de",
+  "upstream/contracts/abi/ApplicationFactory.json": "119679b465a50df19908717f4e7797b592fd38c0a04df93ec745b8ca8e54ada8",
+  "upstream/contracts/abi/AuthorityFactory.json": "5f13e2b39ec54221a9ee6d210d5bb937cea526bc88e33f6218737c30068b0dc7",
+  "upstream/contracts/abi/Erc1155BatchPortal.json": "f0f57a9e12e80b0688eff2bf14bd0a9252895d9038748d04cd491acc49f08e8d",
+  "upstream/contracts/abi/Erc1155SinglePortal.json": "85d76170a9bf751d4418a46ac2e2c90629e67e8d33b05c42ee394176ae79d1ac",
+  "upstream/contracts/abi/Erc20Portal.json": "f115ab7562e418a33de86383ef0bce0ebd89786b0127473fb03b11997a67ead2",
+  "upstream/contracts/abi/Erc721Portal.json": "0395283be2bf63b8b0cd2cb9b16de15ab1cafa1c62303335d54850fcff20ee85",
+  "upstream/contracts/abi/EtherPortal.json": "3c6e25b892d674833bdc88af9add283392399094940e571de12f8fd95dcb203a",
+  "upstream/contracts/abi/IApplication.json": "6b4e7ac75cb68a5f007ed0c1568a26b64fb04b618f958de692920ef60ebea88c",
+  "upstream/contracts/abi/IAuthority.json": "5c3ba859a36c9ddda01a9b72e629eedebf89dd2559e6650e9e3a0539f8db8e4c",
+  "upstream/contracts/abi/IConsensus.json": "13e39cbbaade2c90308ea9b2ea3cbc0b5917cf4f9ab1be29d8585a3c7ddb5cc7",
+  "upstream/contracts/abi/IERC1155.json": "cd1011b8040f5d5b6e980fdcebce1ce41fa777361d9684a18e16903d219912ec",
+  "upstream/contracts/abi/IERC20.json": "fa217dbdbd2f323292288c5886e68e628e20d52c0e5eb25de8a54988d9d3b441",
+  "upstream/contracts/abi/IERC721.json": "6ae669106ddfa68531ee0d562af81cf13bc4f54b2bea07eb15580472e26d2150",
+  "upstream/contracts/abi/IQuorum.json": "07a6307464afa7782fb56373d7fce471c10b064308af2983b3e661a6bb1e7868",
+  "upstream/contracts/abi/InputBox.json": "568afe3cd6292a12bdef6aad5628b8abf7c508faba0aa86c212b4ff51cf541a4",
+  "upstream/contracts/abi/Inputs.json": "6c3afd500982cda8777f71cf5894041522e1fc5b66225c602b43f194b2c42ec7",
+  "upstream/contracts/abi/Outputs.json": "04468b18b4ff7d01d640128b508669a423002e34cb37915ee386b08eafa6f4ce",
+  "upstream/contracts/abi/QuorumFactory.json": "0e16577492d2a8c0d095ffc0c0a6b28b899d993c57cd6e4667f321b027782b7a",
+  "upstream/contracts/abi/RefundOutputBuilder.json": "5b56148a8ec7a823275d03c9fb42db75a4a7432b8101b735e2c38740a67c93f1",
+  "upstream/contracts/abi/SelfHostedApplicationFactory.json": "789a805de66a184dc588f65fa501e0c812f17129edc37b269311c1793f4dfc7a",
+  "upstream/contracts/abi/TestFungibleToken.json": "8be6044de7206b8b3e0877505b0016eb09e7fb0bba1969248bd96d884c1ac489",
+  "upstream/contracts/abi/TestMultiToken.json": "636e15dc8aa233a3c1598bc400201037e6348c74cc360537136da4a8289c4fa3",
+  "upstream/contracts/abi/TestNonFungibleToken.json": "9f7188d892114e41e418353a3984d02d8a83f7fdc385992128cc7841f20c139c",
+  "upstream/contracts/abi/TestUsdc.json": "67c9831a32b9e43ea11a529f4e8998e7bb560c63d2b1fc6d40e24d52b9035ec3",
+  "upstream/contracts/abi/UsdWithdrawalOutputBuilderFactory.json": "221a4a42435a67165608b0bc6d6714a7a1f5f0daf88116d73c06e19602fc48d6",
+  "upstream/contracts/deployments.json": "1d5fd88f58a362de727663b6071e54d7789ab485ee41e59297e460d0513d751a",
+  "upstream/node-cli/commands.json": "47ddad1c65ee311e9d25cac49d678e56b0a30734328b8af9c94964adbd7ac724",
+  "upstream/node/jsonrpc-discover.json": "bebec0c7b1b0c43554b458f1406483c2862b7f7e86f9319be54fed270d5981bf",
+  "upstream/prt/abi/DaveAppFactory.json": "c3460fff61df21c39e22d89670e1d8aab1c938a039b60402260aa3adc77929b6",
+  "upstream/prt/abi/DaveConsensus.json": "d68921f544d0453c9b5f6b36c9dbfb792ed3cf1db45fcd79898bc070a9fd03c5",
+  "upstream/sequencer/openapi.yaml": "4debbdddd31e081b3a48291b66dc29125ed8b2794259e72cd7ba74d689a87e56"
+ },
+ "schema_version": 1,
+ "sources": {
+  "cli": {
+   "bytes": 1345500,
+   "sha256": "c930e0254a40b325d156ba401f754acb1d99f34f54c1522c67c24924433992f6",
+   "url": "https://registry.npmjs.org/@cartesi/cli/-/cli-2.0.0-alpha.42.tgz"
+  },
+  "contracts_artifacts": {
+   "bytes": 218377,
+   "sha256": "5213ce59d0f5a1c4fef4ebf17b6ef999be709c32b4b94511c320729bb2afa959",
+   "url": "https://github.com/cartesi/rollups-contracts/releases/download/v3.0.0-alpha.10/cartesi-rollups-contracts-3.0.0-alpha.10-artifacts.tar.gz"
+  },
+  "contracts_deployments": {
+   "bytes": 4406,
+   "sha256": "ba92d98c5f1ccbc3edf3b05e3717dc7292f56187b363f86d2569d00b6eedf4b5",
+   "url": "https://github.com/cartesi/rollups-contracts/releases/download/v3.0.0-alpha.10/cartesi-rollups-contracts-3.0.0-alpha.10-deployment-addresses.tar.gz"
+  },
+  "devnet_state": {
+   "bytes": 927506,
+   "sha256": "62500dc3558fbb1f289d99584cd8989d7b42d0c0e7e7a13b8f2d309746e9163e",
+   "url": "https://github.com/cartesi/dave/releases/download/v3.0.0-alpha.6/cartesi-rollups-prt-3.0.0-alpha.6-anvil-1.5.1.tar.gz"
+  },
+  "node_cli": {
+   "bytes": 55353948,
+   "sha256": "ba4d1f5780adc75c46f9f9e4fe53f19e62543a5754104172f0f6aa80a0063fc6",
+   "url": "https://github.com/cartesi/rollups-node/releases/download/v2.0.0-alpha.14/cartesi-rollups-node-v2.0.0-alpha.14_amd64.deb"
+  },
+  "node_openrpc": {
+   "bytes": 112698,
+   "sha256": "bebec0c7b1b0c43554b458f1406483c2862b7f7e86f9319be54fed270d5981bf",
+   "url": "https://raw.githubusercontent.com/cartesi/rollups-node/v2.0.0-alpha.14/internal/jsonrpc/jsonrpc-discover.json"
+  },
+  "prt_artifacts": {
+   "bytes": 298343,
+   "sha256": "6938b679cddeef51becc5ca512fa9e2d0dfb0a55686985b2803e1ce7ba004ad4",
+   "url": "https://github.com/cartesi/dave/releases/download/v3.0.0-alpha.6/cartesi-rollups-prt-3.0.0-alpha.6-contract-artifacts.tar.gz"
+  },
+  "prt_deployments": {
+   "bytes": 2976,
+   "sha256": "eba0406121de5009551504785bdaecfd99526bc62a2afc7a06298ba573100e52",
+   "url": "https://github.com/cartesi/dave/releases/download/v3.0.0-alpha.6/cartesi-rollups-prt-3.0.0-alpha.6-deployment-addresses.tar.gz"
+  },
+  "sequencer_openapi": {
+   "bytes": 45868,
+   "sha256": "4debbdddd31e081b3a48291b66dc29125ed8b2794259e72cd7ba74d689a87e56",
+   "url": "https://raw.githubusercontent.com/cartesi/sequencer/v0.1.0-alpha.11/openapi.yaml"
+  }
+ },
+ "stack": "cli-2.0.0-alpha.42",
+ "upstream_sha256": "02d41c208acd5eb71751ae2c37b98547689e06e174b3c912eebbd482d8254f2b"
+}

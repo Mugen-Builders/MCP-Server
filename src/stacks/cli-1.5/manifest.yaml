@@ -1,0 +1,224 @@
+# Legacy stack: Cartesi CLI 1.5.x with rollups-node 1.5.x and rollups-contracts 1.4.0 (v1 contracts).
+# Every fact here was re-verified from the upstream tags (plan section 8.5) and on a live CLI 1.5 devnet
+# (2026-11-28): nothing was carried over from the pre-update code without a check.
+
+schema_version: 1
+id: cli-1.5
+status: legacy
+generation: v1
+title: Cartesi CLI 1.5 (rollups-node v1.5.x, rollups-contracts v1.4.0)
+
+detect:
+  cli_major_minor: ["1.5"]
+  dockerfile_args: { MACHINE_EMULATOR_TOOLS_VERSION: ["0.14.1"] }   # application-templates sdk-0.9
+  family_dockerfile_arg: MACHINE_EMULATOR_TOOLS_VERSION
+  sdk_images: ["cartesi/sdk:0.10.0"]
+
+components:
+  cli: { package: "@cartesi/cli", version: "1.5.0", npm_dist_tag: latest }
+  sdk: { image: cartesi/sdk, version: "0.10.0" }
+  rollups_node: { repo: cartesi/rollups-node, tag: v1.5.1, image: "cartesi/rollups-node:1.5.1" }
+  rollups_contracts: { repo: cartesi/rollups-contracts, tag: v1.4.0, npm: "@cartesi/rollups@1.4.0" }
+  templates: { repo: cartesi/application-templates, branch: sdk-0.9 }
+
+devnet:
+  chain_id: 31337
+  host: 127.0.0.1
+  port: 8080
+  chain_url: "http://{host}:8545"
+  graphql_url: "http://{host}:{port}/graphql"
+  inspect_url: "http://{host}:{port}/inspect/{payload}"
+  service_paths:
+    graphql: /graphql
+    inspect: "/inspect/<payload>"
+  signing_note: >-
+    The devnet anvil (port 8545) uses the public anvil test mnemonic with unlocked accounts, so devnet cast commands
+    use `--unlocked --from <address>`. `cartesi send` asks for the wallet interactively.
+  accounts:
+    node_signer: { index: 0, address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", role: "deployer, owner of the test tokens and the node's claim signer; never send inputs from it" }
+    default_sender: { index: 8, address: "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f", role: "use with --mnemonic-index 8 (CLI 1.5 defaults to index 0, the node signer)" }
+  test_tokens:
+    TestToken: { deployment: TestToken, standard: ERC-20, decimals: 18, setup_from: node_signer, setup: "transfer(address,uint256)" }
+    TestNFT: { deployment: TestNFT, standard: ERC-721, setup_from: node_signer, setup: "safeMint(address,uint256,string)" }
+    TestMultiToken: { deployment: TestMultiToken, standard: ERC-1155, setup_from: node_signer, setup: "mintBatch(address,uint256[],uint256[],bytes)", mint_batch: "mintBatch(address,uint256[],uint256[],bytes)" }
+  notes:
+    - "CLI 1.5 devnet test tokens belong to account 0 (the deployer, which also signs the node's claims): transfer or mint some to the depositor once, right after `cartesi run` starts."
+    - "`cartesi run --listen-port <port>` (default 8080) serves GraphQL at /graphql and inspect at /inspect; anvil listens on 8545."
+
+cli:
+  install: "npm install -g @cartesi/cli@1.5.0"
+  address_book_names: {}
+  commands:
+    create: { summary: "Create a project from cartesi/application-templates (branch sdk-0.9)." }
+    build: { summary: "Build the machine snapshot.", requires_project_dir: true }
+    run: { summary: "Run the devnet (anvil 8545, node, GraphQL and inspect behind --listen-port).", requires_project_dir: true }
+    send: { summary: "Send an input or a deposit.", requires_project_dir: true }
+    "send generic": { summary: "Send a generic input.", requires_project_dir: true }
+    "send ether": { summary: "Deposit Ether.", requires_project_dir: true }
+    "send erc20": { summary: "Deposit ERC-20 tokens (approve the ERC20Portal first).", requires_project_dir: true, notes: ["CLI 1.5 does not approve the portal: run the approve step first."] }
+    "send erc721": { summary: "Deposit an ERC-721 token (approve the ERC721Portal first).", requires_project_dir: true, notes: ["CLI 1.5 does not approve the portal: run the approve step first."] }
+    "send dapp-address": { summary: "Relay the application address to the application (DAppAddressRelay).", requires_project_dir: true }
+    deploy: { summary: "Deploy to a live chain with a self-hosted node (CLI 1.5 flow)." }
+    "deploy build": { summary: "Build the deployment image." }
+    address-book: { summary: "Print contract addresses of the devnet." }
+    doctor: { summary: "Check the host requirements." }
+    hash: { summary: "Print the machine template hash.", requires_project_dir: true }
+    shell: { summary: "Open a shell in the machine.", requires_project_dir: true }
+    clean: { summary: "Delete build artifacts.", requires_project_dir: true }
+  wallet_note: >-
+    CLI 1.5 asks for the wallet: choose Mnemonic and enter the devnet's public test mnemonic (printed by anvil);
+    --mnemonic-index 8 then selects devnet account 8. Do not use account 0, the node's signer.
+  amount_note: "CLI 1.5 `--amount` is always converted with 18 decimals (viem parseEther), whatever the token's decimals."
+  notes:
+    - "`cartesi send` prompts for the application address unless --dapp is given."
+    - "CLI 1.5 `send erc20` and `send erc721` do not approve the portal; approve it first."
+    - "There is no ERC-1155 send subcommand in CLI 1.5: deposit ERC-1155 with cast."
+
+contracts:
+  application_contract: CartesiDApp
+  portals:
+    input: { contract: InputBox, function: addInput }
+    ether: { contract: EtherPortal, function: depositEther }
+    erc20: { contract: ERC20Portal, function: depositERC20Tokens, approve: erc20 }
+    erc721: { contract: ERC721Portal, function: depositERC721Token, approve: erc721 }
+    erc1155_single: { contract: ERC1155SinglePortal, function: depositSingleERC1155Token, approve: erc1155 }
+    erc1155_batch: { contract: ERC1155BatchPortal, function: depositBatchERC1155Token, approve: erc1155 }
+    dapp_address: { contract: DAppAddressRelay, function: relayDAppAddress }
+  input_rules:
+    - "Inputs go through the InputBox; deposits through the portals. The application learns its own address from DAppAddressRelay."
+  payload_layouts:
+    ether:
+      portal: EtherPortal
+      packed: [{ name: sender, type: address }, { name: value, type: uint256 }]
+      rest: raw
+      rest_name: exec_layer_data
+    erc20:
+      portal: ERC20Portal
+      packed: [{ name: success, type: bool }, { name: token, type: address }, { name: sender, type: address }, { name: amount, type: uint256 }]
+      rest: raw
+      rest_name: exec_layer_data
+    erc721:
+      portal: ERC721Portal
+      packed: [{ name: token, type: address }, { name: sender, type: address }, { name: token_id, type: uint256 }]
+      rest: abi
+      rest_types: [{ name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+    erc1155_single:
+      portal: ERC1155SinglePortal
+      packed: [{ name: token, type: address }, { name: sender, type: address }, { name: token_id, type: uint256 }, { name: value, type: uint256 }]
+      rest: abi
+      rest_types: [{ name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+    erc1155_batch:
+      portal: ERC1155BatchPortal
+      packed: [{ name: token, type: address }, { name: sender, type: address }]
+      rest: abi
+      rest_types: [{ name: token_ids, type: "uint256[]" }, { name: values, type: "uint256[]" }, { name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+    dapp_address:
+      portal: DAppAddressRelay
+      packed: [{ name: dapp, type: address }]
+      rest: none
+  payload_notes:
+    - "The ERC-20 payload starts with a 1-byte success flag (the token transfer's return value)."
+    - "Guest metadata (rollup HTTP server, SDK 0.10): msg_sender, epoch_index, input_index, block_number, timestamp."
+  factories:
+    application: CartesiDAppFactory
+    authority_history: AuthorityHistoryPairFactory
+    self_hosted: SelfHostedApplicationFactory
+  live_chain_group: [rollups_npm]
+
+outputs:
+  execute: "executeVoucher"
+  validate: "validateNotice"
+  was_executed: "wasVoucherExecuted"
+  proof_source: "GraphQL voucher/notice query: proof { validity { ... } context }"
+  notes:
+    - "A proof exists only after the epoch closes and the node submits its claim."
+    - "wasVoucherExecuted takes (inputIndex, outputIndexWithinInput): the input index and the voucher index within that input."
+    - "Each voucher executes at most once."
+
+guest:
+  rollup_http:
+    /notice: { purpose: "Verifiable output (validate on-chain with validateNotice)", body: '{"payload": "0x..."}' }
+    /voucher: { purpose: "On-chain call executed with executeVoucher", body: '{"destination": "0x<address>", "payload": "0x<calldata>"}' }
+    /report: { purpose: "Diagnostic output; not verifiable on-chain", body: '{"payload": "0x..."}' }
+    /exception: { purpose: "Fatal error; rejects the current input", body: '{"payload": "0x..."}' }
+  metadata_fields: [msg_sender, epoch_index, input_index, block_number, timestamp]
+
+node:
+  version_note: "rollups-node 1.5.1 (cartesi/rollups-node:1.5.1) exposes GraphQL, not JSON-RPC."
+  graphql:
+    url_note: "POST {\"query\": ..., \"variables\": ...} to http://127.0.0.1:<listen-port>/graphql (devnet default 8080)."
+    queries:
+      voucher: >-
+        query voucher($voucherIndex: Int!, $inputIndex: Int!) { voucher(voucherIndex: $voucherIndex, inputIndex: $inputIndex) {
+        index destination payload proof { validity { inputIndexWithinEpoch outputIndexWithinInput outputHashesRootHash
+        vouchersEpochRootHash noticesEpochRootHash machineStateHash outputHashInOutputHashesSiblings
+        outputHashesInEpochSiblings } context } } }
+      notice: >-
+        query notice($noticeIndex: Int!, $inputIndex: Int!) { notice(noticeIndex: $noticeIndex, inputIndex: $inputIndex) {
+        index payload proof { validity { inputIndexWithinEpoch outputIndexWithinInput outputHashesRootHash
+        vouchersEpochRootHash noticesEpochRootHash machineStateHash outputHashInOutputHashesSiblings
+        outputHashesInEpochSiblings } context } } }
+      input: "query input($index: Int!) { input(index: $index) { index status msgSender timestamp blockNumber payload } }"
+      inputs: "query inputs($first: Int) { inputs(first: $first) { totalCount edges { node { index status msgSender payload } } } }"
+      reports: "query reports($first: Int) { reports(first: $first) { totalCount edges { node { index input { index } payload } } } }"
+      notices: "query notices($first: Int) { notices(first: $first) { totalCount edges { node { index input { index } payload } } } }"
+      vouchers: "query vouchers($first: Int) { vouchers(first: $first) { totalCount edges { node { index input { index } destination payload } } } }"
+    notes:
+      - "Lists are Relay connections (first/last/after/before cursors), unlike the v2 JSON-RPC limit/offset."
+      - "Input statuses: UNPROCESSED, ACCEPTED, REJECTED, EXCEPTION, MACHINE_HALTED, CYCLE_LIMIT_EXCEEDED, TIME_LIMIT_EXCEEDED, PAYLOAD_LENGTH_LIMIT_EXCEEDED."
+
+inspect:
+  method: GET
+  request: "GET /inspect/<payload> on the listen port: the payload is the URL path segment (URL-encode it)."
+  response: "{status, exception_payload, reports: [{payload}], processed_input_count}"
+  notes:
+    - "Report payloads are 0x-hex."
+
+deploy:
+  local: "`cartesi run` deploys the application on the devnet automatically."
+  notes:
+    - "CLI 1.5 `cartesi deploy` builds a deployment image and guides a self-hosted rollups-node 1.5 deployment; this stack is legacy, so new projects should use the current stack instead."
+
+deprecations:
+  - { what: "the whole 1.5 stack", replacement: "the current supported stack (cartesi://stacks)", note: "CLI 2 changes contracts, the node API (JSON-RPC) and inspect (POST)" }
+
+sources:
+  - "@cartesi/rollups 1.4.0 (npm): contracts/common/InputEncoding.sol, contracts/dapp/ICartesiDApp.sol, contracts/library/LibOutputValidation.sol, export/abi/*.json, export/artifacts"
+  - "cartesi/sdk:0.10.0 image: /usr/share/cartesi/localhost.json (devnet deployments and test token ABIs), anvil_state.json"
+  - "cartesi/rollups-node v1.5.1 release asset schema.graphql"
+  - "@cartesi/cli 1.5.0: oclif.manifest.json, address-book --json; checked live on a CLI 1.5 devnet on 2026-11-28"
+
+upstream:
+  chain_names:
+    "1": Ethereum mainnet
+    "10": OP mainnet
+    "8453": Base mainnet
+    "42161": Arbitrum One
+    "11155111": Ethereum Sepolia
+    "11155420": OP Sepolia
+    "84532": Base Sepolia
+    "421614": Arbitrum Sepolia
+    "31337": Devnet (cartesi run, CLI 1.5)
+  sources:
+    rollups_npm: { kind: npm_package, package: "@cartesi/rollups", version: "1.4.0" }
+    sdk_localhost: { kind: docker_file, image: "cartesi/sdk:0.10.0@sha256:3f8568f89b28a835bf9901f725a413a350b8e742f56135fd7d7f511d75656d0e", path: /usr/share/cartesi/localhost.json }
+    sdk_state: { kind: docker_file, image: "cartesi/sdk:0.10.0@sha256:3f8568f89b28a835bf9901f725a413a350b8e742f56135fd7d7f511d75656d0e", path: /usr/share/cartesi/anvil_state.json }
+    node_graphql: { kind: github_asset, repo: cartesi/rollups-node, tag: v1.5.1, asset: schema.graphql }
+    cli: { kind: npm_cli, package: "@cartesi/cli", version: "1.5.0", help: oclif-manifest, runner_image: "node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb", address_book_exclude: [CartesiDApp] }
+  outputs:
+    abis:
+      - source: rollups_npm
+        format: hardhat-npm
+        dest: contracts/abi
+        contracts: [InputBox, EtherPortal, ERC20Portal, ERC721Portal, ERC1155SinglePortal, ERC1155BatchPortal, DAppAddressRelay, CartesiDApp, CartesiDAppFactory, AuthorityHistoryPairFactory, AuthorityFactory, Authority, SelfHostedApplicationFactory, IERC20, IERC721, IERC1155]
+      - source: sdk_localhost
+        format: hardhat-export
+        dest: devnet/abi
+        contracts: [TestToken, TestNFT, TestMultiToken]
+    deployments:
+      - { source: rollups_npm, format: hardhat-npm }
+      - { source: sdk_localhost, format: hardhat-export }
+    devnet_state: { source: sdk_state, chain: 31337 }
+    files:
+      - { source: node_graphql, dest: node/schema.graphql }
+    cli: { source: cli, dest: cli }

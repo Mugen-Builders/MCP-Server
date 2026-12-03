@@ -6,6 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+ResourceKind = Literal["repository", "documentation", "article", "skill", "resource"]
+
 
 class SourceSummary(BaseModel):
     id: UUID
@@ -25,7 +27,10 @@ class Pagination(BaseModel):
 class FreshnessInfo(BaseModel):
     created_at: datetime | None = None
     last_synced_at: datetime | None = None
-    stale: bool = False
+    # Only repositories are synced. True when never synced or synced more than stale_after_days ago;
+    # null for resources that have no sync concept.
+    stale: bool | None = None
+    stale_after_days: int | None = None
 
 
 class ResourceLinkSet(BaseModel):

@@ -1,0 +1,372 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IRefundOutputBuilder",
+     "name": "refundOutputBuilder",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IOutputsMerkleRootValidator",
+     "name": "outputsMerkleRootValidator",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "appOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateApplicationAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IOutputsMerkleRootValidator",
+     "name": "outputsMerkleRootValidator",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "appOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    }
+   ],
+   "name": "newApplication",
+   "outputs": [
+    {
+     "internalType": "contract IApplication",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IOutputsMerkleRootValidator",
+     "name": "outputsMerkleRootValidator",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "appOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newApplication",
+   "outputs": [
+    {
+     "internalType": "contract IApplication",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "contract IOutputsMerkleRootValidator",
+     "name": "outputsMerkleRootValidator",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "appOwner",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "indexed": false,
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract IApplication",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    }
+   ],
+   "name": "InvalidWithdrawalConfig",
+   "type": "error"
+  }
+ ],
+ "contract": "ApplicationFactory",
+ "method_identifiers": {
+  "calculateApplicationAddress(address,address,bytes32,address,(address,uint8,uint8,uint64,address),bytes32)": "0xb32a00a4",
+  "newApplication(address,address,bytes32,address,(address,uint8,uint8,uint64,address))": "0x0e116170",
+  "newApplication(address,address,bytes32,address,(address,uint8,uint8,uint64,address),bytes32)": "0x62da0d80",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

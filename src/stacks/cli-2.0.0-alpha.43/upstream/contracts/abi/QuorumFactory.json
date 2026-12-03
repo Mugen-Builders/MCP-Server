@@ -1,0 +1,170 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address[]",
+     "name": "validators",
+     "type": "address[]"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateQuorumAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address[]",
+     "name": "validators",
+     "type": "address[]"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newQuorum",
+   "outputs": [
+    {
+     "internalType": "contract IQuorum",
+     "name": "quorum",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address[]",
+     "name": "validators",
+     "type": "address[]"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    }
+   ],
+   "name": "newQuorum",
+   "outputs": [
+    {
+     "internalType": "contract IQuorum",
+     "name": "quorum",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IQuorum",
+     "name": "quorum",
+     "type": "address"
+    }
+   ],
+   "name": "QuorumCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "EmptyQuorum",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddressValidator",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroEpochLength",
+   "type": "error"
+  }
+ ],
+ "contract": "QuorumFactory",
+ "method_identifiers": {
+  "calculateQuorumAddress(address[],uint256,uint256,bytes32)": "0xdbf30807",
+  "newQuorum(address[],uint256,uint256)": "0xae123219",
+  "newQuorum(address[],uint256,uint256,bytes32)": "0x0f726dd4",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

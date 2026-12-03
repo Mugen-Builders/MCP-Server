@@ -1,0 +1,139 @@
+{
+ "abi": [
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "contract IConsensus",
+     "name": "consensus",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "dappOwner",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract CartesiDApp",
+     "name": "application",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IConsensus",
+     "name": "_consensus",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_dappOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateApplicationAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IConsensus",
+     "name": "_consensus",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_dappOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newApplication",
+   "outputs": [
+    {
+     "internalType": "contract CartesiDApp",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "contract IConsensus",
+     "name": "_consensus",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "_dappOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_templateHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newApplication",
+   "outputs": [
+    {
+     "internalType": "contract CartesiDApp",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "contract": "CartesiDAppFactory",
+ "method_identifiers": {
+  "calculateApplicationAddress(address,address,bytes32,bytes32)": "0xbd4f1219",
+  "newApplication(address,address,bytes32)": "0x3648bfb5",
+  "newApplication(address,address,bytes32,bytes32)": "0x0e1a07f5"
+ },
+ "source": "rollups_npm"
+}

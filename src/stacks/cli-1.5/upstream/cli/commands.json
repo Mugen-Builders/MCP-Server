@@ -1,0 +1,996 @@
+{
+ "cli": "@cartesi/cli",
+ "commands": {
+  "address-book": {
+   "arguments": [],
+   "description": "Prints addresses of smart contracts deployed.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Format output as json.",
+     "env": null,
+     "flags": "--json",
+     "group": "GLOBAL",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi address-book"
+  },
+  "build": {
+   "arguments": [],
+   "description": "Build application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "skip docker build and start from this image.",
+     "env": null,
+     "flags": "--from-image=<value>",
+     "group": null,
+     "long": "--from-image",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "target of docker multi-stage build.",
+     "env": null,
+     "flags": "--target=<value>",
+     "group": null,
+     "long": "--target",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi build"
+  },
+  "clean": {
+   "arguments": [],
+   "description": "Clean build artifacts of application.",
+   "global_options": [],
+   "options": [],
+   "subcommands": [],
+   "usage": "cartesi clean"
+  },
+  "create": {
+   "arguments": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "application and directory name",
+     "name": "name",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Create application",
+   "global_options": [],
+   "options": [
+    {
+     "choices": [
+      "cpp",
+      "cpp-low-level",
+      "go",
+      "javascript",
+      "lua",
+      "python",
+      "ruby",
+      "rust",
+      "typescript"
+     ],
+     "default": null,
+     "description": "template name to use",
+     "env": null,
+     "flags": "--template=<value>",
+     "group": null,
+     "long": "--template",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "sdk-0.9",
+     "description": "cartesi/application-templates repository branch name to use",
+     "env": null,
+     "flags": "--branch=<value>",
+     "group": null,
+     "long": "--branch",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi create"
+  },
+  "deploy": {
+   "arguments": [],
+   "description": "Deploy application to a live network.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": [
+      "self-hosted",
+      "third-party"
+     ],
+     "default": null,
+     "description": "hosting type",
+     "env": null,
+     "flags": "--hosting=<value>",
+     "group": null,
+     "long": "--hosting",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "address of deploy webapp",
+     "env": null,
+     "flags": "--webapp=<value>",
+     "group": null,
+     "long": "--webapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Build deployment Docker image of application.",
+     "name": "build",
+     "usage": "build"
+    }
+   ],
+   "usage": "cartesi deploy"
+  },
+  "deploy build": {
+   "arguments": [],
+   "description": "Build deployment Docker image of application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Format output as json.",
+     "env": null,
+     "flags": "--json",
+     "group": "GLOBAL",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": [
+      "linux/amd64",
+      "linux/arm64"
+     ],
+     "default": null,
+     "description": "Docker image target platform",
+     "env": null,
+     "flags": "--platform=<value>",
+     "group": null,
+     "long": "--platform",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi deploy build"
+  },
+  "doctor": {
+   "arguments": [],
+   "description": "Verify the minimal sytem requirements",
+   "global_options": [],
+   "options": [],
+   "subcommands": [],
+   "usage": "cartesi doctor"
+  },
+  "hash": {
+   "arguments": [],
+   "description": "Prints out image hash generated by the build command",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Format output as json.",
+     "env": null,
+     "flags": "--json",
+     "group": "GLOBAL",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi hash"
+  },
+  "run": {
+   "arguments": [],
+   "description": "Run application node.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": "5",
+     "description": "interval between blocks (in seconds)",
+     "env": null,
+     "flags": "--block-time=<value>",
+     "group": null,
+     "long": "--block-time",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "disable explorer service",
+     "env": null,
+     "flags": "--disable-explorer",
+     "group": null,
+     "long": "--disable-explorer",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "disable bundler service",
+     "env": null,
+     "flags": "--disable-bundler",
+     "group": null,
+     "long": "--disable-bundler",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "disable paymaster service",
+     "env": null,
+     "flags": "--disable-paymaster",
+     "group": null,
+     "long": "--disable-paymaster",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": null,
+     "default": "720",
+     "description": "length of an epoch (in blocks)",
+     "env": null,
+     "flags": "--epoch-length=<value>",
+     "group": null,
+     "long": "--epoch-length",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "run a node without the application code",
+     "env": null,
+     "flags": "--no-backend",
+     "group": null,
+     "long": "--no-backend",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "env": null,
+     "flags": "-v, --verbose",
+     "group": null,
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    },
+    {
+     "choices": null,
+     "default": "8080",
+     "description": "port to listen for incoming connections",
+     "env": null,
+     "flags": "--listen-port=<value>",
+     "group": null,
+     "long": "--listen-port",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "number of cpu limits for the rollups-node",
+     "env": null,
+     "flags": "--cpus=<value>",
+     "group": null,
+     "long": "--cpus",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "memory limit for the rollups-node in MB",
+     "env": null,
+     "flags": "--memory=<value>",
+     "group": null,
+     "long": "--memory",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "show the docker compose configuration",
+     "env": null,
+     "flags": "--dry-run",
+     "group": null,
+     "long": "--dry-run",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi run"
+  },
+  "send": {
+   "arguments": [],
+   "description": "Send input to the application.",
+   "global_options": [],
+   "options": [],
+   "subcommands": [
+    {
+     "description": "Send DApp address input to the application.",
+     "name": "dapp-address",
+     "usage": "dapp-address"
+    },
+    {
+     "description": "Send ERC-20 deposit to the application.",
+     "name": "erc20",
+     "usage": "erc20"
+    },
+    {
+     "description": "Send ERC-721 deposit to the application.",
+     "name": "erc721",
+     "usage": "erc721"
+    },
+    {
+     "description": "Send ether deposit to the application.",
+     "name": "ether",
+     "usage": "ether"
+    },
+    {
+     "description": "Send generic input to the application.",
+     "name": "generic",
+     "usage": "generic"
+    }
+   ],
+   "usage": "cartesi send"
+  },
+  "send dapp-address": {
+   "arguments": [],
+   "description": "Send DApp address input to the application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "dapp address.",
+     "env": null,
+     "flags": "--dapp=<value>",
+     "group": null,
+     "long": "--dapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "31337",
+      "421614",
+      "84532",
+      "11155420",
+      "11155111",
+      "42161",
+      "8453",
+      "1",
+      "10"
+     ],
+     "default": null,
+     "description": "The EIP-155 chain ID.",
+     "env": "CHAIN",
+     "flags": "-c, --chain-id=<value>",
+     "group": "Ethereum",
+     "long": "--chain-id",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "The RPC endpoint.",
+     "env": "ETH_RPC_URL",
+     "flags": "-r, --rpc-url=<value>",
+     "group": "Ethereum",
+     "long": "--rpc-url",
+     "short": "-r",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use a BIP39 passphrase for the mnemonic.",
+     "env": null,
+     "flags": "--mnemonic-passphrase=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-passphrase",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0",
+     "description": "Use the private key from the given mnemonic index.",
+     "env": null,
+     "flags": "--mnemonic-index=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi send dapp-address"
+  },
+  "send erc20": {
+   "arguments": [],
+   "description": "Send ERC-20 deposit to the application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "dapp address.",
+     "env": null,
+     "flags": "--dapp=<value>",
+     "group": null,
+     "long": "--dapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "31337",
+      "421614",
+      "84532",
+      "11155420",
+      "11155111",
+      "42161",
+      "8453",
+      "1",
+      "10"
+     ],
+     "default": null,
+     "description": "The EIP-155 chain ID.",
+     "env": "CHAIN",
+     "flags": "-c, --chain-id=<value>",
+     "group": "Ethereum",
+     "long": "--chain-id",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "The RPC endpoint.",
+     "env": "ETH_RPC_URL",
+     "flags": "-r, --rpc-url=<value>",
+     "group": "Ethereum",
+     "long": "--rpc-url",
+     "short": "-r",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use a BIP39 passphrase for the mnemonic.",
+     "env": null,
+     "flags": "--mnemonic-passphrase=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-passphrase",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0",
+     "description": "Use the private key from the given mnemonic index.",
+     "env": null,
+     "flags": "--mnemonic-index=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "token address",
+     "env": null,
+     "flags": "--token=<value>",
+     "group": null,
+     "long": "--token",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "amount",
+     "env": null,
+     "flags": "--amount=<value>",
+     "group": null,
+     "long": "--amount",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi send erc20"
+  },
+  "send erc721": {
+   "arguments": [],
+   "description": "Send ERC-721 deposit to the application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "dapp address.",
+     "env": null,
+     "flags": "--dapp=<value>",
+     "group": null,
+     "long": "--dapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "31337",
+      "421614",
+      "84532",
+      "11155420",
+      "11155111",
+      "42161",
+      "8453",
+      "1",
+      "10"
+     ],
+     "default": null,
+     "description": "The EIP-155 chain ID.",
+     "env": "CHAIN",
+     "flags": "-c, --chain-id=<value>",
+     "group": "Ethereum",
+     "long": "--chain-id",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "The RPC endpoint.",
+     "env": "ETH_RPC_URL",
+     "flags": "-r, --rpc-url=<value>",
+     "group": "Ethereum",
+     "long": "--rpc-url",
+     "short": "-r",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use a BIP39 passphrase for the mnemonic.",
+     "env": null,
+     "flags": "--mnemonic-passphrase=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-passphrase",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0",
+     "description": "Use the private key from the given mnemonic index.",
+     "env": null,
+     "flags": "--mnemonic-index=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "token address",
+     "env": null,
+     "flags": "--token=<value>",
+     "group": null,
+     "long": "--token",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "token ID",
+     "env": null,
+     "flags": "--tokenId=<value>",
+     "group": null,
+     "long": "--tokenId",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi send erc721"
+  },
+  "send ether": {
+   "arguments": [],
+   "description": "Send ether deposit to the application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "dapp address.",
+     "env": null,
+     "flags": "--dapp=<value>",
+     "group": null,
+     "long": "--dapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "31337",
+      "421614",
+      "84532",
+      "11155420",
+      "11155111",
+      "42161",
+      "8453",
+      "1",
+      "10"
+     ],
+     "default": null,
+     "description": "The EIP-155 chain ID.",
+     "env": "CHAIN",
+     "flags": "-c, --chain-id=<value>",
+     "group": "Ethereum",
+     "long": "--chain-id",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "The RPC endpoint.",
+     "env": "ETH_RPC_URL",
+     "flags": "-r, --rpc-url=<value>",
+     "group": "Ethereum",
+     "long": "--rpc-url",
+     "short": "-r",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use a BIP39 passphrase for the mnemonic.",
+     "env": null,
+     "flags": "--mnemonic-passphrase=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-passphrase",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0",
+     "description": "Use the private key from the given mnemonic index.",
+     "env": null,
+     "flags": "--mnemonic-index=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "amount, in ETH units",
+     "env": null,
+     "flags": "--amount=<value>",
+     "group": null,
+     "long": "--amount",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0x",
+     "description": "exec layer data",
+     "env": null,
+     "flags": "--execLayerData=<value>",
+     "group": null,
+     "long": "--execLayerData",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi send ether"
+  },
+  "send generic": {
+   "arguments": [],
+   "description": "Send generic input to the application.",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "dapp address.",
+     "env": null,
+     "flags": "--dapp=<value>",
+     "group": null,
+     "long": "--dapp",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "31337",
+      "421614",
+      "84532",
+      "11155420",
+      "11155111",
+      "42161",
+      "8453",
+      "1",
+      "10"
+     ],
+     "default": null,
+     "description": "The EIP-155 chain ID.",
+     "env": "CHAIN",
+     "flags": "-c, --chain-id=<value>",
+     "group": "Ethereum",
+     "long": "--chain-id",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "The RPC endpoint.",
+     "env": "ETH_RPC_URL",
+     "flags": "-r, --rpc-url=<value>",
+     "group": "Ethereum",
+     "long": "--rpc-url",
+     "short": "-r",
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use a BIP39 passphrase for the mnemonic.",
+     "env": null,
+     "flags": "--mnemonic-passphrase=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-passphrase",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": "0",
+     "description": "Use the private key from the given mnemonic index.",
+     "env": null,
+     "flags": "--mnemonic-index=<value>",
+     "group": "Wallet",
+     "long": "--mnemonic-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "see input-encoding for definition on how input is parsed",
+     "env": null,
+     "flags": "--input=<value>",
+     "group": null,
+     "long": "--input",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": [
+      "hex",
+      "string",
+      "abi"
+     ],
+     "default": null,
+     "description": "if input-encoding is undefined, the input is parsed as a hex-string if it starts with 0x or else is parsed as a UTF-8 encoding",
+     "env": null,
+     "flags": "--input-encoding=<value>",
+     "group": null,
+     "long": "--input-encoding",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "ABI params definition for input, following human-readable format specified at https://abitype.dev/api/human.html#parseabiparameters",
+     "env": null,
+     "flags": "--input-abi-params=<value>",
+     "group": null,
+     "long": "--input-abi-params",
+     "short": null,
+     "takes_value": true,
+     "value": "<value>",
+     "value_required": true
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi send generic"
+  },
+  "shell": {
+   "arguments": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "image ID|name",
+     "name": "image",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Start a shell in cartesi machine of application",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "run as root user",
+     "env": null,
+     "flags": "--run-as-root",
+     "group": null,
+     "long": "--run-as-root",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi shell"
+  }
+ },
+ "format": "oclif-manifest",
+ "version": "1.5.0"
+}

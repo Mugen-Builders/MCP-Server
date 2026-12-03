@@ -1,11 +1,19 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.formatters.resource_formatter import format_article_content, format_card, format_detail, format_doc_route, format_repository_status, format_skill_content
+from src.formatters.resource_formatter import (
+    format_article_content,
+    format_card,
+    format_detail,
+    format_doc_route,
+    format_repository_status,
+    format_skill_content,
+)
 from src.repositories.resource_repository import ResourceRepository
 from src.schemas.resources import ListDocRoutesResult, RepositoryStatus, ResourceDetail, SearchResourcesResult
 
@@ -15,16 +23,46 @@ _taxonomy_cache_ts: datetime | None = None
 _counts_cache: dict | None = None
 _counts_cache_ts: datetime | None = None
 
+# The official source, used by build_debugging_context(prefer_official_only=True).
+OFFICIAL_SOURCE = "core contributors"
+
 
 def _utcnow() -> datetime:
-    return datetime.now(tz=timezone.utc)
+    return datetime.now(tz=UTC)
 
 
 class NotFoundError(ValueError):
-    pass
+    """The requested resource, route or kind of resource does not exist."""
+
+
+class InvalidIdError(ValueError):
+    """An ID argument is not a UUID."""
+
+
+def parse_uuid(value: str, field_name: str = "resource_id") -> UUID:
+    """Validate and parse a UUID string, raising InvalidIdError with a helpful message on failure."""
+    try:
+        return UUID(str(value).strip())
+    except (ValueError, AttributeError, TypeError):
+        raise InvalidIdError(
+            f"Invalid {field_name}: {value!r}. Must be a UUID in the format "
+            "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx. Use search_knowledge_resources "
+            "or summarize_knowledge_base to discover valid resource IDs."
+        ) from None
+
+
+def _page(rows: list, limit: int) -> tuple[list, bool]:
+    """Trim a limit+1 query result to `limit` and report whether more rows exist."""
+    return rows[:limit], len(rows) > limit
 
 
 class ResourceService:
+    """Read-only queries over the knowledge base.
+
+    List and search methods fetch one row more than `limit` so `has_more` is exact
+    (a page that is exactly full no longer claims there is more).
+    """
+
     def __init__(self, session: AsyncSession) -> None:
         self.repo = ResourceRepository(session)
 
@@ -35,9 +73,11 @@ class ResourceService:
         source: str | None = None,
         kind: str | None = None,
         limit: int = 10,
+        offset: int = 0,
     ) -> SearchResourcesResult:
-        rows = await self.repo.search(query=query, tag=tag, source=source, kind=kind, limit=limit)
-        return SearchResourcesResult(cards=[format_card(row) for row in rows])
+        rows = await self.repo.search(query=query, tag=tag, source=source, kind=kind, limit=limit + 1, offset=offset)
+        rows, has_more = _page(rows, limit)
+        return SearchResourcesResult(cards=[format_card(row) for row in rows], has_more=has_more)
 
     async def get_resource_details(self, resource_id: UUID, include_routes: bool = True) -> ResourceDetail:
         row = await self.repo.get_by_id(resource_id)
@@ -45,37 +85,53 @@ class ResourceService:
             raise NotFoundError(f"Resource {resource_id} was not found")
         return format_detail(row, include_routes=include_routes)
 
-    async def list_doc_routes(self, resource_id: UUID, section: str | None = None, limit: int = 25) -> ListDocRoutesResult:
-        resource, routes = await self.repo.list_doc_routes(resource_id=resource_id, section=section, limit=limit)
+    async def list_doc_routes(
+        self, resource_id: UUID, section: str | None = None, limit: int = 25, offset: int = 0
+    ) -> ListDocRoutesResult:
+        resource, routes = await self.repo.list_doc_routes(
+            resource_id=resource_id, section=section, limit=limit + 1, offset=offset
+        )
         if resource is None:
             raise NotFoundError(f"Resource {resource_id} was not found")
+        routes, has_more = _page(routes, limit)
         return ListDocRoutesResult(
             resource_id=resource.id,
             resource_title=resource.title,
             routes=[format_doc_route(route) for route in routes],
+            has_more=has_more,
         )
 
     async def search_doc_routes(
-        self, query: str, section: str | None = None, source: str | None = None, tag: str | None = None, limit: int = 10
-    ) -> list[dict]:
-        rows = await self.repo.search_doc_routes(query=query, section=section, source=source, tag=tag, limit=limit)
-        payload: list[dict] = []
-        for route in rows:
-            payload.append(
-                {
-                    "route": format_doc_route(route).model_dump(mode="json"),
-                    "resource": format_card(route.resource).model_dump(mode="json"),
-                }
-            )
-        return payload
+        self,
+        query: str,
+        section: str | None = None,
+        source: str | None = None,
+        tag: str | None = None,
+        limit: int = 10,
+        offset: int = 0,
+    ) -> tuple[list[dict], bool]:
+        rows = await self.repo.search_doc_routes(
+            query=query, section=section, source=source, tag=tag, limit=limit + 1, offset=offset
+        )
+        rows, has_more = _page(rows, limit)
+        payload = [
+            {
+                "route": format_doc_route(route).model_dump(mode="json"),
+                "resource": format_card(route.resource).model_dump(mode="json"),
+            }
+            for route in rows
+        ]
+        return payload, has_more
 
-    async def list_resources_by_tag(self, tag_title: str, limit: int = 10) -> SearchResourcesResult:
-        rows = await self.repo.list_by_tag(tag_title=tag_title, limit=limit)
-        return SearchResourcesResult(cards=[format_card(row) for row in rows])
+    async def list_resources_by_tag(self, tag_title: str, limit: int = 10, offset: int = 0) -> SearchResourcesResult:
+        rows, has_more = _page(await self.repo.list_by_tag(tag_title=tag_title, limit=limit + 1, offset=offset), limit)
+        return SearchResourcesResult(cards=[format_card(row) for row in rows], has_more=has_more)
 
-    async def list_resources_by_source(self, source_title: str, limit: int = 10) -> SearchResourcesResult:
-        rows = await self.repo.list_by_source(source_title=source_title, limit=limit)
-        return SearchResourcesResult(cards=[format_card(row) for row in rows])
+    async def list_resources_by_source(self, source_title: str, limit: int = 10, offset: int = 0) -> SearchResourcesResult:
+        rows, has_more = _page(
+            await self.repo.list_by_source(source_title=source_title, limit=limit + 1, offset=offset), limit
+        )
+        return SearchResourcesResult(cards=[format_card(row) for row in rows], has_more=has_more)
 
     async def get_repository_status(self, resource_id: UUID) -> RepositoryStatus:
         row = await self.repo.get_by_id(resource_id)
@@ -95,9 +151,9 @@ class ResourceService:
         }
 
     async def get_debugging_context(self, query: str, prefer_official_only: bool = False, limit: int = 8) -> dict:
-        source_filter = "core contributors" if prefer_official_only else None
+        source_filter = OFFICIAL_SOURCE if prefer_official_only else None
         resource_hits = await self.search_resources(query=query, source=source_filter, limit=limit)
-        route_hits = await self.search_doc_routes(query=query, source=source_filter, limit=limit)
+        route_hits, _ = await self.search_doc_routes(query=query, source=source_filter, limit=limit)
         skill_hits = await self.repo.search_skills(query=query, source=source_filter, limit=4)
         skill_cards = [
             {
@@ -122,7 +178,7 @@ class ResourceService:
             raise NotFoundError(f"Resource {resource_id} was not found")
         return await self.repo.list_distinct_route_sections(resource_id)
 
-    async def get_tag_catalog(self) -> list[str]:
+    async def _taxonomy(self) -> dict[str, list[str]]:
         global _taxonomy_cache, _taxonomy_cache_ts
         now = _utcnow()
         if _taxonomy_cache is None or _taxonomy_cache_ts is None or (now - _taxonomy_cache_ts) > _TAXONOMY_TTL:
@@ -130,17 +186,13 @@ class ResourceService:
             sources = await self.repo.list_distinct_source_titles()
             _taxonomy_cache = {"tags": tags, "sources": sources}
             _taxonomy_cache_ts = now
-        return _taxonomy_cache["tags"]
+        return _taxonomy_cache
+
+    async def get_tag_catalog(self) -> list[str]:
+        return (await self._taxonomy())["tags"]
 
     async def get_source_catalog(self) -> list[str]:
-        global _taxonomy_cache, _taxonomy_cache_ts
-        now = _utcnow()
-        if _taxonomy_cache is None or _taxonomy_cache_ts is None or (now - _taxonomy_cache_ts) > _TAXONOMY_TTL:
-            tags = await self.repo.list_distinct_tag_titles()
-            sources = await self.repo.list_distinct_source_titles()
-            _taxonomy_cache = {"tags": tags, "sources": sources}
-            _taxonomy_cache_ts = now
-        return _taxonomy_cache["sources"]
+        return (await self._taxonomy())["sources"]
 
     async def get_knowledge_base_summary(self) -> dict:
         global _counts_cache, _counts_cache_ts
@@ -164,17 +216,17 @@ class ResourceService:
         }
 
     async def list_articles(
-        self, tag: str | None = None, source: str | None = None, limit: int = 20
+        self, tag: str | None = None, source: str | None = None, limit: int = 20, offset: int = 0
     ) -> SearchResourcesResult:
-        rows = await self.repo.list_articles(tag=tag, source=source, limit=limit)
-        return SearchResourcesResult(cards=[format_card(row) for row in rows])
+        rows, has_more = _page(await self.repo.list_articles(tag=tag, source=source, limit=limit + 1, offset=offset), limit)
+        return SearchResourcesResult(cards=[format_card(row) for row in rows], has_more=has_more)
 
     async def get_article(self, resource_id: UUID) -> dict:
         row = await self.repo.get_by_id(resource_id)
         if row is None:
             raise NotFoundError(f"Resource {resource_id} was not found")
         if not row.is_article or row.article_row is None:
-            raise NotFoundError(f"Resource {resource_id} is not an article")
+            raise NotFoundError(f"Resource {resource_id} is not an article with an inline body")
         content = format_article_content(row)
         return {
             "resource": format_card(row).model_dump(mode="json"),
@@ -182,10 +234,10 @@ class ResourceService:
         }
 
     async def list_skills(
-        self, tag: str | None = None, source: str | None = None, limit: int = 50
-    ) -> list[dict]:
-        rows = await self.repo.list_skills(tag=tag, source=source, limit=limit)
-        return [
+        self, tag: str | None = None, source: str | None = None, limit: int = 50, offset: int = 0
+    ) -> tuple[list[dict], bool]:
+        rows, has_more = _page(await self.repo.list_skills(tag=tag, source=source, limit=limit + 1, offset=offset), limit)
+        skills: list[dict[str, Any]] = [
             {
                 "resource_id": str(row.id),
                 "title": row.title,
@@ -198,6 +250,7 @@ class ResourceService:
             }
             for row in rows
         ]
+        return skills, has_more
 
     async def get_skill(self, resource_id: UUID) -> dict:
         row = await self.repo.get_by_id(resource_id)

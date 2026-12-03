@@ -48,18 +48,21 @@ class ResourceDetail(BaseModel):
     uris: ResourceLinkSet
     route_count: int = 0
     routes: list[DocRouteOut] = Field(default_factory=list)
+    routes_truncated: bool = False
     article_content: ArticleContent | None = None
     skill_content: SkillContent | None = None
 
 
 class SearchResourcesResult(BaseModel):
     cards: list[ResourceCard]
+    has_more: bool = False
 
 
 class ListDocRoutesResult(BaseModel):
     resource_id: UUID
     resource_title: str
     routes: list[DocRouteOut]
+    has_more: bool = False
 
 
 class RepositoryStatus(BaseModel):
@@ -70,4 +73,6 @@ class RepositoryStatus(BaseModel):
     source: str
     tags: list[str] = Field(default_factory=list)
     last_synced_at: datetime | None = None
+    stale: bool = True
+    stale_after_days: int = 30
     uri: str

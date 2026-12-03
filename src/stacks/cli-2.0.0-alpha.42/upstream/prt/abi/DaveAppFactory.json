@@ -1,0 +1,261 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IApplicationFactory",
+     "name": "appFactory",
+     "type": "address"
+    },
+    {
+     "internalType": "contract ITournamentFactory",
+     "name": "tournamentFactory",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "sentryManager",
+     "type": "address"
+    },
+    {
+     "internalType": "address[]",
+     "name": "sentries",
+     "type": "address[]"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateDaveAppAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "appContractAddress",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "daveConsensusAddress",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "sentryManager",
+     "type": "address"
+    },
+    {
+     "internalType": "address[]",
+     "name": "sentries",
+     "type": "address[]"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newDaveApp",
+   "outputs": [
+    {
+     "internalType": "contract IApplication",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IDaveConsensus",
+     "name": "daveConsensus",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IApplication",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract IDaveConsensus",
+     "name": "daveConsensus",
+     "type": "address"
+    }
+   ],
+   "name": "DaveAppCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "sentry",
+     "type": "address"
+    }
+   ],
+   "name": "DuplicatedSentryAddress",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    }
+   ],
+   "name": "InvalidWithdrawalConfig",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroSentryAddress",
+   "type": "error"
+  }
+ ],
+ "contract": "DaveAppFactory",
+ "method_identifiers": {
+  "calculateDaveAppAddress(bytes32,uint256,address,address[],(address,uint8,uint8,uint64,address),bytes32)": "0x5592ff8a",
+  "newDaveApp(bytes32,uint256,address,address[],(address,uint8,uint8,uint64,address),bytes32)": "0x7ea1763b"
+ },
+ "source": "prt_artifacts"
+}
