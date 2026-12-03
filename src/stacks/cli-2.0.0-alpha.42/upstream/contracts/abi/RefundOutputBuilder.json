@@ -1,0 +1,119 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IEtherPortal",
+     "name": "etherPortal",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IErc20Portal",
+     "name": "erc20Portal",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IErc721Portal",
+     "name": "erc721Portal",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IErc1155SinglePortal",
+     "name": "erc1155SinglePortal",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IErc1155BatchPortal",
+     "name": "erc1155BatchPortal",
+     "type": "address"
+    },
+    {
+     "internalType": "contract ISafeErc20Transfer",
+     "name": "safeTransfer",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "inputSender",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "payload",
+     "type": "bytes"
+    }
+   ],
+   "name": "buildRefundOutput",
+   "outputs": [
+    {
+     "internalType": "bytes",
+     "name": "output",
+     "type": "bytes"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "inputSender",
+     "type": "address"
+    }
+   ],
+   "name": "UnknownInputSender",
+   "type": "error"
+  }
+ ],
+ "contract": "RefundOutputBuilder",
+ "method_identifiers": {
+  "buildRefundOutput(address,address,bytes)": "0xdf88a4ee",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

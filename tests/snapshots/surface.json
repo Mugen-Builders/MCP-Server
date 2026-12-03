@@ -1,0 +1,3765 @@
+{
+ "prompts": [
+  {
+   "arguments": [
+    {
+     "name": "issue_description",
+     "required": true
+    },
+    {
+     "name": "prefer_official_only",
+     "required": false
+    }
+   ],
+   "description": "Creates a reusable prompt for investigating a Cartesi issue using the latest curated knowledge.",
+   "name": "debug_cartesi_issue"
+  },
+  {
+   "arguments": [
+    {
+     "name": "topic",
+     "required": true
+    },
+    {
+     "name": "section",
+     "required": false
+    }
+   ],
+   "description": "Creates a prompt that guides an agent to find the best documentation for a Cartesi topic.",
+   "name": "find_cartesi_docs"
+  },
+  {
+   "arguments": [
+    {
+     "name": "repository_resource_id",
+     "required": true
+    }
+   ],
+   "description": "Creates a prompt for understanding a tracked repository and its surrounding context.",
+   "name": "explain_repository_context"
+  },
+  {
+   "arguments": [
+    {
+     "name": "asset",
+     "required": false
+    },
+    {
+     "name": "network",
+     "required": false
+    }
+   ],
+   "description": "Deposit an asset into a Cartesi application and get it back out through a voucher.",
+   "name": "deposit_and_withdraw_flow"
+  },
+  {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false
+    },
+    {
+     "name": "output_index",
+     "required": false
+    }
+   ],
+   "description": "Execute a voucher (or validate a notice) once its claim is accepted.",
+   "name": "execute_voucher_flow"
+  },
+  {
+   "arguments": [
+    {
+     "name": "consensus",
+     "required": false
+    },
+    {
+     "name": "chain_id",
+     "required": false
+    }
+   ],
+   "description": "Deploy an application to a live chain with a standalone rollups-node (Authority, Quorum or PRT).",
+   "name": "deploy_application"
+  },
+  {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false
+    }
+   ],
+   "description": "Foreclose an application and let users withdraw or get refunds.",
+   "name": "emergency_withdrawal_flow"
+  },
+  {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false
+    }
+   ],
+   "description": "Submit user operations through the app-specific sequencer (experimental).",
+   "name": "sequencer_quickstart"
+  },
+  {
+   "arguments": [
+    {
+     "name": "language",
+     "required": false
+    }
+   ],
+   "description": "Write the backend of a Cartesi application (rollup endpoints, deposits, outputs).",
+   "name": "build_cartesi_app"
+  }
+ ],
+ "resource_templates": [
+  {
+   "description": "Read a normalized resource payload by resource ID.",
+   "mimeType": "application/json",
+   "name": "resource_by_id",
+   "uriTemplate": "cartesi://resources/{resource_id}"
+  },
+  {
+   "description": "Read a documentation-focused view of one resource, including indexed routes.",
+   "mimeType": "application/json",
+   "name": "documentation_resource",
+   "uriTemplate": "cartesi://docs/{resource_id}"
+  },
+  {
+   "description": "Read one documentation route with parent resource context.",
+   "mimeType": "application/json",
+   "name": "documentation_route_by_id",
+   "uriTemplate": "cartesi://docs/routes/{route_id}"
+  },
+  {
+   "description": "Read repository freshness and synchronization metadata for one repository-backed resource.",
+   "mimeType": "application/json",
+   "name": "repository_status_resource",
+   "uriTemplate": "cartesi://repositories/{resource_id}"
+  },
+  {
+   "description": "Read a lightweight collection of resources grouped by tag (exact, case-insensitive).",
+   "mimeType": "application/json",
+   "name": "tag_collection",
+   "uriTemplate": "cartesi://collections/tag/{tag}"
+  },
+  {
+   "description": "Read a lightweight collection of resources grouped by source (exact, case-insensitive).",
+   "mimeType": "application/json",
+   "name": "source_collection",
+   "uriTemplate": "cartesi://collections/source/{source}"
+  },
+  {
+   "description": "Read the full inline body of a skill resource. Body is stored in the database — no external URL fetch required.",
+   "mimeType": "application/json",
+   "name": "skill_by_id",
+   "uriTemplate": "cartesi://skills/{resource_id}"
+  },
+  {
+   "description": "Read the full inline body of an article resource. Body is stored in the database — no external URL fetch required.",
+   "mimeType": "application/json",
+   "name": "article_by_id",
+   "uriTemplate": "cartesi://articles/{resource_id}"
+  },
+  {
+   "description": "The validated manifest of one stack (hand-set facts and component versions).",
+   "mimeType": "application/json",
+   "name": "stack_manifest",
+   "uriTemplate": "cartesi://stack/{stack_id}/manifest"
+  },
+  {
+   "description": "The rollups-node OpenRPC spec of one stack (every JSON-RPC method, param and error).",
+   "mimeType": "application/json",
+   "name": "stack_jsonrpc",
+   "uriTemplate": "cartesi://stack/{stack_id}/jsonrpc"
+  },
+  {
+   "description": "Contract addresses of one stack on one chain, split by whether code was found there.",
+   "mimeType": "application/json",
+   "name": "stack_contracts",
+   "uriTemplate": "cartesi://stack/{stack_id}/contracts/{chain_id}"
+  },
+  {
+   "description": "One contract ABI with signatures and selectors.",
+   "mimeType": "application/json",
+   "name": "stack_abi",
+   "uriTemplate": "cartesi://stack/{stack_id}/abi/{contract}"
+  },
+  {
+   "description": "The Cartesi CLI command tree (every command, option and default) and its devnet address book.",
+   "mimeType": "application/json",
+   "name": "stack_cli",
+   "uriTemplate": "cartesi://stack/{stack_id}/cli"
+  },
+  {
+   "description": "The cartesi-rollups-cli command tree of the stack's rollups-node.",
+   "mimeType": "application/json",
+   "name": "stack_node_cli",
+   "uriTemplate": "cartesi://stack/{stack_id}/node-cli"
+  },
+  {
+   "description": "The app-specific sequencer OpenAPI file (experimental).",
+   "mimeType": "application/yaml",
+   "name": "stack_sequencer_openapi",
+   "uriTemplate": "cartesi://stack/{stack_id}/sequencer/openapi"
+  },
+  {
+   "description": "How to write an application backend on this stack: rollup endpoints, metadata, portal payloads, outputs, inspect.",
+   "mimeType": "text/markdown",
+   "name": "stack_app_guide",
+   "uriTemplate": "cartesi://stack/{stack_id}/app-guide"
+  }
+ ],
+ "resources": [
+  {
+   "description": "Read server health, capability flags, and content policy for this Cartesi MCP server.",
+   "mimeType": "application/json",
+   "name": "mcp_server_health",
+   "uri": "cartesi://health"
+  },
+  {
+   "description": "Read the catalog of every tool, resource and prompt on this server, with tool groups and the recommended flow.",
+   "mimeType": "application/json",
+   "name": "resource_catalog",
+   "uri": "cartesi://resources"
+  },
+  {
+   "description": "Read a catalog of all available skills. Skill bodies are inline — no external URL fetch required. Use cartesi://skills/{resource_id} for the full body.",
+   "mimeType": "application/json",
+   "name": "skills_catalog",
+   "uri": "cartesi://skills"
+  },
+  {
+   "description": "Supported Cartesi stacks, their status and the default.",
+   "mimeType": "application/json",
+   "name": "cartesi_stacks",
+   "uri": "cartesi://stacks"
+  }
+ ],
+ "tools": [
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true,
+    "readOnlyHint": true
+   },
+   "description": "Fetch the contents of a Cartesi knowledge resource URL (a canonical_url or route url from the search tools). HTML pages are returned as readable text by default (format='raw' returns the markup); text, Markdown and JSON are returned as-is. Returns up to max_chars characters; page with offset/next_offset. Only https URLs on docs.cartesi.io, cartesi.io, blog.cartesi.io, github.com and raw.githubusercontent.com are fetched; redirects are re-checked and bodies are capped at 2 MiB.",
+   "inputSchema": {
+    "properties": {
+     "format": {
+      "default": "text",
+      "enum": [
+       "text",
+       "raw"
+      ],
+      "title": "Format",
+      "type": "string"
+     },
+     "max_chars": {
+      "default": 4000,
+      "title": "Max Chars",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "fetch_resource_contentArguments",
+    "type": "object"
+   },
+   "name": "fetch_resource_content"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "CALL THIS FIRST before any other knowledge retrieval. Returns coverage counts by type (repositories, documentation, articles, skills) and a step-by-step skills-first usage guide. If the skills count is above 0, call list_skills next — skill bodies are inline, no URL fetch needed.",
+   "inputSchema": {
+    "properties": {},
+    "title": "get_knowledge_base_summaryArguments",
+    "type": "object"
+   },
+   "name": "summarize_knowledge_base"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Return the canonical taxonomy of known tag titles and source titles in the knowledge base.",
+   "inputSchema": {
+    "properties": {},
+    "title": "get_taxonomyArguments",
+    "type": "object"
+   },
+   "name": "get_knowledge_taxonomy"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List all available skills with title, description, tags, and source. Skills have their full body stored inline in the database — no external URL fetch required. Call this BEFORE searching knowledge resources; if a skill covers your task, use get_skill to read its body directly. Optionally filter by tag or source title (use get_knowledge_taxonomy first for valid values).",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 50,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Source"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Tag"
+     }
+    },
+    "title": "list_skillsArguments",
+    "type": "object"
+   },
+   "name": "list_skills"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Retrieve the full body of a skill by resource ID. Skill bodies are stored inline in the database and returned directly — no external URL fetch required. Use list_skills first to discover available skills and their resource IDs.",
+   "inputSchema": {
+    "properties": {
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "get_skillArguments",
+    "type": "object"
+   },
+   "name": "get_skill"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List available articles with title, description, tags, and source. Article bodies are stored inline in the database — call get_article_content for the full body without any external URL fetch. Optionally filter by tag or source (use get_knowledge_taxonomy for valid values). Valid kind value for search_knowledge_resources: 'article'.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 20,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Source"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Tag"
+     }
+    },
+    "title": "list_articlesArguments",
+    "type": "object"
+   },
+   "name": "list_articles"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Retrieve the full body of an article by resource ID. Article bodies are stored inline in the database — returned directly with no external URL fetch. Also includes year_published and last_updated_at when available. Use list_articles first to discover available articles and their resource IDs.",
+   "inputSchema": {
+    "properties": {
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "get_article_contentArguments",
+    "type": "object"
+   },
+   "name": "get_article_content"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Search curated Cartesi knowledge resources by text query, source, tag, or kind. Any query word may match; results are ranked by how many words match and where (title first). Valid kind values: 'repository', 'documentation', 'article', 'skill', 'resource' (anything else). Use get_knowledge_taxonomy first to get valid tag and source values. Returns matching resource cards with IDs, URLs, and MCP URIs for follow-up.",
+   "inputSchema": {
+    "properties": {
+     "kind": {
+      "anyOf": [
+       {
+        "enum": [
+         "repository",
+         "documentation",
+         "article",
+         "skill",
+         "resource"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Kind"
+     },
+     "limit": {
+      "default": 10,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Query"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Source"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Tag"
+     }
+    },
+    "title": "search_resourcesArguments",
+    "type": "object"
+   },
+   "name": "search_knowledge_resources"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Search documentation routes (individual doc pages) across resources. Any query word may match the route's name, section, description or URL; results are ranked by how many words match. Optional exact (case-insensitive) section, source and tag filters.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 10,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "query": {
+      "title": "Query",
+      "type": "string"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Section"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Source"
+     },
+     "tag": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Tag"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "search_doc_routesArguments",
+    "type": "object"
+   },
+   "name": "search_documentation_routes"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Build issue-focused context for a debugging query: matching skills, resources and documentation routes in one call. prefer_official_only limits results to the 'core contributors' source.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 8,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "prefer_official_only": {
+      "default": false,
+      "title": "Prefer Official Only",
+      "type": "boolean"
+     },
+     "query": {
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "get_debugging_contextArguments",
+    "type": "object"
+   },
+   "name": "build_debugging_context"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Get normalized metadata for a single resource by resource ID, with optional documentation routes.",
+   "inputSchema": {
+    "properties": {
+     "include_routes": {
+      "default": true,
+      "title": "Include Routes",
+      "type": "boolean"
+     },
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "get_resource_detailsArguments",
+    "type": "object"
+   },
+   "name": "get_resource_detail"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List documentation routes for one documentation resource, optionally filtered by section (exact, case-insensitive).",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 25,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     },
+     "section": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Section"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "list_doc_routesArguments",
+    "type": "object"
+   },
+   "name": "list_resource_doc_routes"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List resources associated with a specific tag title (exact, case-insensitive).",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 10,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "tag_title": {
+      "title": "Tag Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "tag_title"
+    ],
+    "title": "list_resources_by_tagArguments",
+    "type": "object"
+   },
+   "name": "list_resources_for_tag"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List resources associated with a specific source title (exact, case-insensitive).",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 10,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "source_title": {
+      "title": "Source Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "source_title"
+    ],
+    "title": "list_resources_by_sourceArguments",
+    "type": "object"
+   },
+   "name": "list_resources_for_source"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Get synchronization freshness and metadata for a repository-backed resource.",
+   "inputSchema": {
+    "properties": {
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "get_repository_statusArguments",
+    "type": "object"
+   },
+   "name": "get_repository_sync_status"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "List all unique section names for a documentation resource's routes. Use this before calling list_resource_doc_routes or search_documentation_routes with a section filter.",
+   "inputSchema": {
+    "properties": {
+     "resource_id": {
+      "title": "Resource Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_id"
+    ],
+    "title": "list_doc_route_sectionsArguments",
+    "type": "object"
+   },
+   "name": "list_doc_route_sections"
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Identify which Cartesi stack a project uses, whether this server supports it, and how to upgrade.\n\n    Pass any of: the output of `cartesi --version` (cli_version), the project's Dockerfile content, its\n    cartesi.toml content, or its package.json content. The CLI version is the most reliable signal.\n    Returns the stack id to pass as `stack` to the other Cartesi tools.\n    ",
+   "inputSchema": {
+    "properties": {
+     "cartesi_toml": {
+      "default": "",
+      "title": "Cartesi Toml",
+      "type": "string"
+     },
+     "cli_version": {
+      "default": "",
+      "title": "Cli Version",
+      "type": "string"
+     },
+     "dockerfile": {
+      "default": "",
+      "title": "Dockerfile",
+      "type": "string"
+     },
+     "package_json": {
+      "default": "",
+      "title": "Package Json",
+      "type": "string"
+     }
+    },
+    "title": "detect_cartesi_stackArguments",
+    "type": "object"
+   },
+   "name": "detect_cartesi_stack",
+   "outputSchema": {
+    "$defs": {
+     "Evidence": {
+      "properties": {
+       "detail": {
+        "title": "Detail",
+        "type": "string"
+       },
+       "found": {
+        "title": "Found",
+        "type": "string"
+       },
+       "source": {
+        "title": "Source",
+        "type": "string"
+       },
+       "stack": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Stack"
+       }
+      },
+      "required": [
+       "source",
+       "found",
+       "stack",
+       "detail"
+      ],
+      "title": "Evidence",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "components": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "title": "Components",
+      "type": "object"
+     },
+     "conflicts": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+     },
+     "evidence": {
+      "items": {
+       "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+     },
+     "install": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Install"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Matched stack id, or null when unsupported or unknown.",
+      "title": "Stack"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "anyOf": [
+       {
+        "enum": [
+         "supported",
+         "legacy",
+         "unsupported"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Support"
+     },
+     "supported_stacks": {
+      "items": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "title": "Supported Stacks",
+      "type": "array"
+     },
+     "upgrade_steps": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Upgrade Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary",
+     "evidence",
+     "supported_stacks"
+    ],
+    "title": "StackDetection",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare any Cartesi CLI command (create, build, run, send, deposit ..., withdraw, refund, foreclose, status,\n    logs, address-book, doctor, hash, shell, clean), validated against that CLI version's own help.\n\n    command_name: e.g. \"run\", \"send\", \"deposit erc20\" (subcommands with a space).\n    arguments: positional arguments in order (e.g. [\"10\"] for `deposit ether 10`).\n    options: flags by name, e.g. {\"--block-time\": 2, \"--epoch-length\": 10} or {\"token\": \"0x...\"}; switches take true.\n    stack: stack id or CLI version (default: the newest supported stack). Adds funding/approval steps the CLI does\n    not do, devnet URLs, and verification steps.\n    ",
+   "inputSchema": {
+    "properties": {
+     "arguments": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Arguments"
+     },
+     "command": {
+      "title": "Command",
+      "type": "string"
+     },
+     "options": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          },
+          {
+           "type": "boolean"
+          },
+          {
+           "items": {
+            "type": "string"
+           },
+           "type": "array"
+          }
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Options"
+     },
+     "project_dir": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Project Dir"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "required": [
+     "command"
+    ],
+    "title": "prepare_cartesi_commandArguments",
+    "type": "object"
+   },
+   "name": "prepare_cartesi_command",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare raw `cast` commands to add an input or deposit Ether/ERC-20/ERC-721/ERC-1155 through the portals,\n    including the token approval and, on the devnet, minting test tokens.\n\n    chain_id defaults to the devnet; live chains use a cast keystore account and are offered only where\n    the contracts have code. Amounts are integers in base units (wei for Ether). payload, exec_layer_data and\n    base_layer_data are 0x-hex (use encode_input to build a payload). relay_dapp_address exists only on CLI 1.5.\n    ",
+   "inputSchema": {
+    "properties": {
+     "action": {
+      "enum": [
+       "add_input",
+       "deposit_ether",
+       "deposit_erc20",
+       "deposit_erc721",
+       "deposit_erc1155_single",
+       "deposit_erc1155_batch",
+       "relay_dapp_address"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Amount"
+     },
+     "amounts": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Amounts"
+     },
+     "application_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Address"
+     },
+     "base_layer_data": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Base Layer Data"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "exec_layer_data": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Exec Layer Data"
+     },
+     "payload": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Payload"
+     },
+     "rpc_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rpc Url"
+     },
+     "sender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sender"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     },
+     "token_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Token Address"
+     },
+     "token_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Token Id"
+     },
+     "token_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Token Ids"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "title": "prepare_contract_callArguments",
+    "type": "object"
+   },
+   "name": "prepare_contract_call",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare the commands to execute a voucher or delegate-call voucher, or validate a notice, with its proof.\n\n    Current stack: output_index is the global output index (cartesi_getOutput gives the proof; executeOutput runs it).\n    CLI 1.5: pass input_index and output_index = the voucher/notice index within that input (GraphQL proof,\n    executeVoucher / validateNotice). node_url is the node JSON-RPC URL (current) or GraphQL URL (1.5); defaults\n    to the devnet. chain_id defaults to the devnet.\n    ",
+   "inputSchema": {
+    "properties": {
+     "application_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Address"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "input_index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Input Index"
+     },
+     "kind": {
+      "default": "voucher",
+      "enum": [
+       "voucher",
+       "delegate_call_voucher",
+       "notice"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "node_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Node Url"
+     },
+     "output_index": {
+      "default": 0,
+      "title": "Output Index",
+      "type": "integer"
+     },
+     "rpc_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rpc Url"
+     },
+     "sender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sender"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "title": "prepare_output_executionArguments",
+    "type": "object"
+   },
+   "name": "prepare_output_execution",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare the emergency-withdrawal flow of an application deployed with a WithdrawalConfig: the guardian\n    forecloses it, the accounts-drive root is proven, users withdraw their funds, and deposits that were not\n    finalized are refunded.\n\n    form: \"cli\" (`cartesi foreclose/withdraw/refund`, devnet default), \"node_cli\" (`cartesi-rollups-cli`, live\n    default) or \"contract\" (raw cast calls, for reference). account: the address withdrawing. input_index: the\n    deposit input to refund.\n    ",
+   "inputSchema": {
+    "properties": {
+     "account": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Account"
+     },
+     "application_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Address"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "form": {
+      "anyOf": [
+       {
+        "enum": [
+         "cli",
+         "node_cli",
+         "contract"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Form"
+     },
+     "input_index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Input Index"
+     },
+     "rpc_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rpc Url"
+     },
+     "sender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sender"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     },
+     "stage": {
+      "default": "all",
+      "enum": [
+       "all",
+       "foreclose",
+       "withdraw",
+       "refund"
+      ],
+      "title": "Stage",
+      "type": "string"
+     }
+    },
+    "title": "prepare_emergency_withdrawalArguments",
+    "type": "object"
+   },
+   "name": "prepare_emergency_withdrawal",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Build and validate a rollups-node JSON-RPC request against the node's own OpenRPC spec.\n\n    method: e.g. \"cartesi_getOutput\" (the \"cartesi_\" prefix may be omitted). params: by name, e.g.\n    {\"application\": \"my-app\", \"output_index\": 3}. Decimal integers for index parameters are converted to the\n    0x-hex the node requires. Returns the request JSON, a curl command, the result shape, the method's errors and\n    pagination/polling guidance. node_url defaults to the devnet JSON-RPC URL.\n    ",
+   "inputSchema": {
+    "properties": {
+     "method": {
+      "title": "Method",
+      "type": "string"
+     },
+     "node_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Node Url"
+     },
+     "params": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Params"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "required": [
+     "method"
+    ],
+    "title": "build_jsonrpc_requestArguments",
+    "type": "object"
+   },
+   "name": "build_jsonrpc_request",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare an inspect (read-only query) request to the application and show how to decode the reports.\n\n    application: name or address (current stack). payload: the query as text or 0x-hex. node_url: base URL of the\n    inspect server, e.g. http://<node>:10012 (default: the devnet); /inspect/<application> is appended. The current stack takes a raw-body POST; CLI 1.5 a GET with the payload\n    in the path.\n    ",
+   "inputSchema": {
+    "properties": {
+     "application": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application"
+     },
+     "node_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Node Url"
+     },
+     "payload": {
+      "default": "",
+      "title": "Payload",
+      "type": "string"
+     },
+     "payload_encoding": {
+      "default": "text",
+      "enum": [
+       "text",
+       "hex"
+      ],
+      "title": "Payload Encoding",
+      "type": "string"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "title": "prepare_inspect_requestArguments",
+    "type": "object"
+   },
+   "name": "prepare_inspect_request",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Prepare a live deployment with a standalone rollups-node: build, database, contracts (Authority, Quorum or PRT),\n    node environment (claimer and the separate PRT signer) and checks.\n\n    chain_id defaults to the stack's usual testnet. withdrawal: optional WithdrawalConfig to enable emergency withdrawal, keys guardian, log2_leaves_per_account,\n    log2_max_num_of_accounts, accounts_drive_start_index, withdrawal_output_builder. validators: Quorum members.\n    ",
+   "inputSchema": {
+    "properties": {
+     "application_name": {
+      "default": "my-app",
+      "title": "Application Name",
+      "type": "string"
+     },
+     "application_owner": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Owner"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "claim_staging_period": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Claim Staging Period"
+     },
+     "consensus": {
+      "default": "authority",
+      "enum": [
+       "authority",
+       "quorum",
+       "prt"
+      ],
+      "title": "Consensus",
+      "type": "string"
+     },
+     "epoch_length": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Epoch Length"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     },
+     "template_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Template Path"
+     },
+     "validators": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Validators"
+     },
+     "withdrawal": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Withdrawal"
+     }
+    },
+    "title": "prepare_node_deploymentArguments",
+    "type": "object"
+   },
+   "name": "prepare_node_deployment",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Encode an input payload exactly like `cartesi send --encoding ...` and report its size against the InputBox limit.\n\n    hex: value is 0x-hex. string: value is UTF-8 text. abi / abi-packed: abi_types such as \"address,uint256\" (names\n    allowed: \"address to, uint256 amount\") and values as a JSON list ([\"0x...\", \"100\"]). function_signature\n    (abi only, e.g. \"transfer(address,uint256)\") prepends the 4-byte selector, giving calldata.\n    ",
+   "inputSchema": {
+    "properties": {
+     "abi_types": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Abi Types"
+     },
+     "encoding": {
+      "enum": [
+       "hex",
+       "string",
+       "abi",
+       "abi-packed"
+      ],
+      "title": "Encoding",
+      "type": "string"
+     },
+     "function_signature": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Function Signature"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     },
+     "value": {
+      "default": "",
+      "title": "Value",
+      "type": "string"
+     },
+     "values": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          },
+          {
+           "type": "boolean"
+          },
+          {
+           "items": {
+            "anyOf": [
+             {
+              "type": "string"
+             },
+             {
+              "type": "integer"
+             },
+             {
+              "type": "boolean"
+             },
+             {
+              "items": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "integer"
+                },
+                {
+                 "type": "boolean"
+                },
+                {
+                 "items": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "integer"
+                   },
+                   {
+                    "type": "boolean"
+                   }
+                  ]
+                 },
+                 "type": "array"
+                }
+               ]
+              },
+              "type": "array"
+             }
+            ]
+           },
+           "type": "array"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Values"
+     }
+    },
+    "required": [
+     "encoding"
+    ],
+    "title": "encode_inputArguments",
+    "type": "object"
+   },
+   "name": "encode_input",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Decode a Cartesi payload: portal deposits (Ether, ERC-20, ERC-721, ERC-1155 single/batch), outputs\n    (Voucher, Notice, DelegateCallVoucher), a full EvmAdvance input, or any ABI tuple (kind \"abi\" + abi_types).\n\n    kind \"auto\" uses msg_sender (the portal address that sent the input) or the payload's 4-byte selector.\n    chain_id selects which chain's portal addresses identify deposits (default: the devnet).\n    ",
+   "inputSchema": {
+    "properties": {
+     "abi_types": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Abi Types"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "kind": {
+      "default": "auto",
+      "enum": [
+       "auto",
+       "ether",
+       "erc20",
+       "erc721",
+       "erc1155_single",
+       "erc1155_batch",
+       "dapp_address",
+       "voucher",
+       "notice",
+       "delegate_call_voucher",
+       "evm_advance",
+       "abi"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "msg_sender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Msg Sender"
+     },
+     "payload": {
+      "title": "Payload",
+      "type": "string"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "required": [
+     "payload"
+    ],
+    "title": "decode_payloadArguments",
+    "type": "object"
+   },
+   "name": "decode_payload",
+   "outputSchema": {
+    "properties": {
+     "fields": {
+      "additionalProperties": true,
+      "title": "Fields",
+      "type": "object"
+     },
+     "inner": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "description": "Decoded nested payload (e.g. a deposit inside an EvmAdvance input).",
+      "title": "Inner"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "stack": {
+      "title": "Stack",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "kind",
+     "fields"
+    ],
+    "title": "DecodedPayload",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Build an app-sequencer user operation: the EIP-712 typed data to sign, its digest, the `cast wallet sign`\n    command and the `POST /tx` body (signature left as $SIG). Signing happens on your machine. Experimental.\n\n    nonce: uint32 from GET /nonce. max_fee: uint16 log-space fee, use suggested_max_fee from GET /fee.\n    data: the app's method payload, 0x-hex.\n    ",
+   "inputSchema": {
+    "properties": {
+     "application_address": {
+      "title": "Application Address",
+      "type": "string"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "data": {
+      "title": "Data",
+      "type": "string"
+     },
+     "max_fee": {
+      "title": "Max Fee",
+      "type": "integer"
+     },
+     "nonce": {
+      "title": "Nonce",
+      "type": "integer"
+     },
+     "sender": {
+      "title": "Sender",
+      "type": "string"
+     },
+     "sequencer_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sequencer Url"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "required": [
+     "application_address",
+     "sender",
+     "nonce",
+     "max_fee",
+     "data"
+    ],
+    "title": "sequencer_build_useropArguments",
+    "type": "object"
+   },
+   "name": "sequencer_build_userop",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "The client flow for submitting to the app sequencer: assert the domain, read nonce and fee, sign, POST /tx,\n    and recover from a bad nonce. Experimental; public routes only.",
+   "inputSchema": {
+    "properties": {
+     "application_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Address"
+     },
+     "chain_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Chain Id"
+     },
+     "sender": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sender"
+     },
+     "sequencer_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sequencer Url"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "title": "sequencer_submission_planArguments",
+    "type": "object"
+   },
+   "name": "sequencer_submission_plan",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "How to run the app sequencer next to a devnet: build the devnet binary, `setup` (no key) then `run` (submitter\n    key), with the CARTESI_SEQUENCER_* variables and the known gotchas. Experimental.",
+   "inputSchema": {
+    "properties": {
+     "application_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Application Address"
+     },
+     "batch_submitter_address": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Batch Submitter Address"
+     },
+     "data_dir": {
+      "default": "sequencer-data",
+      "title": "Data Dir",
+      "type": "string"
+     },
+     "fixed_log_gas_price": {
+      "default": 0,
+      "title": "Fixed Log Gas Price",
+      "type": "integer"
+     },
+     "rpc_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rpc Url"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "title": "sequencer_devnet_planArguments",
+    "type": "object"
+   },
+   "name": "sequencer_devnet_plan",
+   "outputSchema": {
+    "$defs": {
+     "Step": {
+      "properties": {
+       "command": {
+        "description": "A POSIX shell command; values you must supply are ${PLACEHOLDER}s.",
+        "title": "Command",
+        "type": "string"
+       },
+       "expect": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "What success looks like.",
+        "title": "Expect"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "command"
+      ],
+      "title": "Step",
+      "type": "object"
+     }
+    },
+    "description": "The typed result of every Cartesi tool that prepares commands.",
+    "properties": {
+     "data": {
+      "additionalProperties": true,
+      "description": "Tool-specific structured values.",
+      "title": "Data",
+      "type": "object"
+     },
+     "notes": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+     },
+     "placeholders": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "NAME -> how to obtain it (never a value).",
+      "title": "Placeholders",
+      "type": "object"
+     },
+     "preconditions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+     },
+     "sources": {
+      "description": "Upstream references the facts came from.",
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "stack": {
+      "description": "Stack id the facts came from (see cartesi://stacks).",
+      "title": "Stack",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Steps",
+      "type": "array"
+     },
+     "summary": {
+      "title": "Summary",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     },
+     "verify": {
+      "items": {
+       "$ref": "#/$defs/Step"
+      },
+      "title": "Verify",
+      "type": "array"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "summary"
+    ],
+    "title": "PreparedPlan",
+    "type": "object"
+   }
+  },
+  {
+   "annotations": {
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false,
+    "readOnlyHint": true
+   },
+   "description": "Explain an app-sequencer HTTP error ({\"ok\":false,\"code\",\"message\"} with its status) or a process exit code,\n    and say what to do next.",
+   "inputSchema": {
+    "properties": {
+     "code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Code"
+     },
+     "exit_code": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Exit Code"
+     },
+     "http_status": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Http Status"
+     },
+     "message": {
+      "default": "",
+      "title": "Message",
+      "type": "string"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Stack"
+     }
+    },
+    "title": "explain_sequencer_errorArguments",
+    "type": "object"
+   },
+   "name": "explain_sequencer_error",
+   "outputSchema": {
+    "properties": {
+     "advice": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Advice",
+      "type": "array"
+     },
+     "all_errors": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "All Errors",
+      "type": "array"
+     },
+     "all_exit_codes": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "All Exit Codes",
+      "type": "array"
+     },
+     "matched": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Matched",
+      "type": "array"
+     },
+     "stack": {
+      "title": "Stack",
+      "type": "string"
+     },
+     "support": {
+      "enum": [
+       "supported",
+       "legacy",
+       "unsupported"
+      ],
+      "title": "Support",
+      "type": "string"
+     }
+    },
+    "required": [
+     "stack",
+     "support",
+     "matched",
+     "all_errors",
+     "all_exit_codes"
+    ],
+    "title": "SequencerExplanation",
+    "type": "object"
+   }
+  }
+ ]
+}

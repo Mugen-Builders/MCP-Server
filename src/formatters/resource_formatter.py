@@ -1,19 +1,21 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from src.db.models import DocRoute, Resource
-from src.schemas.common import FreshnessInfo, ResourceCard, ResourceLinkSet, SourceSummary, TagSummary
+from src.schemas.common import FreshnessInfo, ResourceCard, ResourceKind, ResourceLinkSet, SourceSummary, TagSummary
 from src.schemas.resources import ArticleContent, DocRouteOut, RepositoryStatus, ResourceDetail, SkillContent
 
 STALE_AFTER_DAYS = 30
+# Detail views embed at most this many routes; list_resource_doc_routes pages through the rest.
+MAX_EMBEDDED_ROUTES = 100
 
 
 def utcnow() -> datetime:
-    return datetime.now(tz=timezone.utc)
+    return datetime.now(tz=UTC)
 
 
-def infer_kind(resource: Resource) -> str:
+def infer_kind(resource: Resource) -> ResourceKind:
     # Explicit DB flags take priority over tag-based inference
     if resource.is_skill:
         return "skill"
@@ -55,15 +57,25 @@ def resource_links(resource: Resource) -> ResourceLinkSet:
     )
 
 
+def is_stale(last_synced: datetime | None) -> bool:
+    """A repository is stale when it was never synced or not synced for STALE_AFTER_DAYS."""
+    if last_synced is None:
+        return True
+    if last_synced.tzinfo is None:
+        last_synced = last_synced.replace(tzinfo=UTC)
+    return utcnow() - last_synced > timedelta(days=STALE_AFTER_DAYS)
+
+
 def freshness(resource: Resource) -> FreshnessInfo:
-    last_synced = resource.repository_row.last_synced_at if resource.repository_row else None
-    pivot = last_synced or resource.created_at
-    stale = False
-    if pivot is not None:
-        if pivot.tzinfo is None:
-            pivot = pivot.replace(tzinfo=timezone.utc)
-        stale = utcnow() - pivot > timedelta(days=STALE_AFTER_DAYS)
-    return FreshnessInfo(created_at=resource.created_at, last_synced_at=last_synced, stale=stale)
+    if resource.repository_row is None:
+        return FreshnessInfo(created_at=resource.created_at)
+    last_synced = resource.repository_row.last_synced_at
+    return FreshnessInfo(
+        created_at=resource.created_at,
+        last_synced_at=last_synced,
+        stale=is_stale(last_synced),
+        stale_after_days=STALE_AFTER_DAYS,
+    )
 
 
 def format_card(resource: Resource) -> ResourceCard:
@@ -111,6 +123,8 @@ def format_skill_content(resource: Resource) -> SkillContent | None:
 
 
 def format_detail(resource: Resource, include_routes: bool = True) -> ResourceDetail:
+    routes = sorted(resource.doc_routes, key=lambda r: (r.section.lower(), r.name.lower(), str(r.id)))
+    embedded = routes[:MAX_EMBEDDED_ROUTES] if include_routes else []
     return ResourceDetail(
         id=resource.id,
         title=resource.title,
@@ -121,8 +135,9 @@ def format_detail(resource: Resource, include_routes: bool = True) -> ResourceDe
         tags=[TagSummary(id=link.tag.id, title=link.tag.title) for link in sorted(resource.tag_links, key=lambda x: x.tag.title.lower())],
         freshness=freshness(resource),
         uris=resource_links(resource),
-        route_count=len(resource.doc_routes),
-        routes=[format_doc_route(route) for route in sorted(resource.doc_routes, key=lambda r: (r.section.lower(), r.name.lower()))] if include_routes else [],
+        route_count=len(routes),
+        routes=[format_doc_route(route) for route in embedded],
+        routes_truncated=include_routes and len(routes) > len(embedded),
         article_content=format_article_content(resource),
         skill_content=format_skill_content(resource),
     )
@@ -140,5 +155,7 @@ def format_repository_status(resource: Resource) -> RepositoryStatus:
         source=resource.source.title,
         tags=sorted([link.tag.title for link in resource.tag_links]),
         last_synced_at=resource.repository_row.last_synced_at,
+        stale=is_stale(resource.repository_row.last_synced_at),
+        stale_after_days=STALE_AFTER_DAYS,
         uri=f"cartesi://repositories/{resource.id}",
     )

@@ -1,0 +1,667 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "acceptClaim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "getClaim",
+   "outputs": [
+    {
+     "components": [
+      {
+       "internalType": "enum IConsensus.ClaimStatus",
+       "name": "status",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint256",
+       "name": "stagingBlockNumber",
+       "type": "uint256"
+      },
+      {
+       "internalType": "bytes32",
+       "name": "stagedOutputsMerkleRoot",
+       "type": "bytes32"
+      }
+     ],
+     "internalType": "struct IConsensus.Claim",
+     "name": "claim",
+     "type": "tuple"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getClaimStagingPeriod",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getEpochLength",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getLastFinalizedMachineMerkleRoot",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getNumberOfAcceptedClaims",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getNumberOfStagedClaims",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getNumberOfSubmittedClaims",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "isOutputsMerkleRootValid",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "components": [
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "iflagsYProof",
+       "type": "tuple"
+      },
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "htifTohostProof",
+       "type": "tuple"
+      },
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "txBufferProof",
+       "type": "tuple"
+      }
+     ],
+     "internalType": "struct MachineValidityProof",
+     "name": "proof",
+     "type": "tuple"
+    }
+   ],
+   "name": "submitClaim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes4",
+     "name": "interfaceId",
+     "type": "bytes4"
+    }
+   ],
+   "name": "supportsInterface",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "inputIndex",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "blockNumber",
+     "type": "uint256"
+    }
+   ],
+   "name": "wasInputFinalized",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "ClaimAccepted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "ClaimStaged",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "submitter",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "ClaimSubmitted",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationForeclosed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "error",
+     "type": "bytes"
+    }
+   ],
+   "name": "ApplicationReverted",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "enum IConsensus.ClaimStatus",
+     "name": "claimStatus",
+     "type": "uint8"
+    }
+   ],
+   "name": "ClaimNotStaged",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "machineMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "numberOfBlocksAfterStaging",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    }
+   ],
+   "name": "ClaimStagingPeriodNotOverYet",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "IllformedApplicationReturnData",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "inputBox",
+     "type": "address"
+    }
+   ],
+   "name": "InputBoxNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidMachineMerkleProof",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidPostEpochMachineHtifTohostRegister",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidPostEpochMachineIflagsYRegister",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidSiblingsArrayLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    }
+   ],
+   "name": "NotEpochFinalBlock",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    }
+   ],
+   "name": "NotFirstClaim",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "lastProcessedBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "currentBlockNumber",
+     "type": "uint256"
+    }
+   ],
+   "name": "NotPastBlock",
+   "type": "error"
+  }
+ ],
+ "contract": "IConsensus",
+ "method_identifiers": {
+  "acceptClaim(address,uint256,bytes32)": "0x8e2c381c",
+  "getClaim(address,uint256,bytes32)": "0xa1abc0ae",
+  "getClaimStagingPeriod()": "0xa04c6564",
+  "getEpochLength()": "0xcfe8a73b",
+  "getLastFinalizedMachineMerkleRoot(address)": "0x5ac9cfbf",
+  "getNumberOfAcceptedClaims(address)": "0x80a80953",
+  "getNumberOfStagedClaims(address)": "0x02c657a4",
+  "getNumberOfSubmittedClaims(address)": "0x43aacc77",
+  "isOutputsMerkleRootValid(address,bytes32)": "0xe5cc8664",
+  "submitClaim(address,uint256,bytes32,((bytes32,bytes32[]),(bytes32,bytes32[]),(bytes32,bytes32[])))": "0x92ebd98c",
+  "supportsInterface(bytes4)": "0x01ffc9a7",
+  "version()": "0x54fd4d50",
+  "wasInputFinalized(address,uint256,uint256)": "0x2b73ad31"
+ },
+ "source": "contracts_artifacts"
+}

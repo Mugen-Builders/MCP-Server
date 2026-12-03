@@ -1,0 +1,47 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "_inputBox",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "getInputBox",
+   "outputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_dapp",
+     "type": "address"
+    }
+   ],
+   "name": "relayDAppAddress",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "contract": "DAppAddressRelay",
+ "method_identifiers": {
+  "getInputBox()": "0x00aace9a",
+  "relayDAppAddress(address)": "0x3016f49e"
+ },
+ "source": "rollups_npm"
+}

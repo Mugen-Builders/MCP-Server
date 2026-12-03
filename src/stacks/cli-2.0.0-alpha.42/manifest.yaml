@@ -1,0 +1,389 @@
+# Stack manifest: hand-set facts + references to the upstream artifacts they complement.
+# scripts/sync_release.py fills upstream/ and lock.json from the `upstream:` section; it never edits this file.
+# Addresses, function signatures, selectors, CLI flags/defaults and JSON-RPC shapes are NOT written here:
+# they come from the upstream files (ABIs, deployments, CLI help, OpenRPC). This file names which ones to use.
+
+schema_version: 1
+id: cli-2.0.0-alpha.42
+status: unsupported   # superseded by cli-2.0.0-alpha.43 (same node and contracts) on 2026-11-30
+generation: v2
+title: Cartesi CLI 2.0.0-alpha.42 (rollups-node v2.0.0-alpha.14, rollups-contracts v3.0.0-alpha.10)
+released: "2026-11"
+
+detect:
+  cli_versions: ["2.0.0-alpha.42"]
+  dockerfile_args: { MACHINE_GUEST_TOOLS_VERSION: ["0.18.0"] }   # application-templates prerelease/sdk-12
+  family_dockerfile_arg: MACHINE_GUEST_TOOLS_VERSION
+  sdk_images: ["cartesi/sdk:0.12.0-alpha.45"]
+
+components:
+  cli: { package: "@cartesi/cli", version: "2.0.0-alpha.42", npm_dist_tag: alpha }
+  sdk: { image: cartesi/sdk, version: "0.12.0-alpha.45" }
+  runtime: { image: cartesi/rollups-runtime, version: "0.12.0-alpha.45" }
+  rollups_node: { repo: cartesi/rollups-node, tag: v2.0.0-alpha.14 }
+  rollups_contracts: { repo: cartesi/rollups-contracts, tag: v3.0.0-alpha.10 }
+  prt_contracts: { repo: cartesi/dave, tag: v3.0.0-alpha.6 }
+  machine_emulator: { version: "0.22.0", note: "does not load 0.21 machines; rebuild after upgrading" }
+  machine_guest_tools: { version: "0.18.0" }
+  templates: { repo: cartesi/application-templates, branch: prerelease/sdk-12 }
+  sequencer: { repo: cartesi/sequencer, tag: v0.1.0-alpha.11, status: experimental }
+
+devnet:
+  chain_id: 31337
+  host: 127.0.0.1
+  port: 6751
+  port_fallback: 10
+  chain_url: "http://{host}:{port}/anvil"
+  jsonrpc_url: "http://{host}:{port}/rpc"
+  inspect_url: "http://{host}:{port}/inspect/{application}"
+  service_paths:
+    anvil: /anvil
+    rpc: /rpc
+    inspect: "/inspect/<application>"
+    bundler: /bundler/rpc
+    explorer: /explorer
+    paymaster: /paymaster
+    passkey: /passkey
+  optional_services: [bundler, explorer, paymaster, passkey]
+  signing_note: >-
+    The devnet uses the public anvil test mnemonic. Its accounts are unlocked on the devnet anvil, so devnet
+    cast commands use `--unlocked --from <address>` and need no private key.
+  accounts:
+    node_signer: { index: 0, address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", role: "the node signs claims with it; never send from it" }
+    guardian: { index: 1, address: "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", role: "default withdrawal guardian (can foreclose)" }
+    prt_signer: { index: 6, address: "0x976EA74026E726554dB657fA54763abd0C3a0aa9", role: "the node signs PRT transactions with it; never send from it" }
+    default_sender: { index: 8, address: "0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f", role: "default sender of `cartesi send` and `cartesi deposit`" }
+  test_tokens:
+    TestToken: { deployment: TestFungibleToken, standard: ERC-20, decimals: 18, mint: "mint(address,uint256)", mint_self: "mint(uint256)" }
+    TestNFT: { deployment: TestNonFungibleToken, standard: ERC-721, mint: "mint(address,uint256)", mint_self: "mint(uint256)" }
+    TestMultiToken: { deployment: TestMultiToken, standard: ERC-1155, mint: "mint(address,uint256,uint256)", mint_self: "mint(uint256,uint256)", mint_batch: "mintBatch(address,uint256[],uint256[])" }
+    TestUsdc: { deployment: TestUsdc, standard: ERC-20, decimals: 6, mint: "mint(address,uint256)", mint_self: "mint(uint256)" }
+  notes:
+    - "Devnet test tokens have an open mint and no owner: mint to the depositor before depositing."
+    - "`cartesi run` deploys the application on the devnet automatically and prints its address."
+
+cli:
+  install: "npm install -g @cartesi/cli@2.0.0-alpha.42"
+  config_file: cartesi.toml
+  config_keys: [drives, machine, nvrams, prt, sdk, withdrawal]
+  address_book_names:
+    TestToken: TestFungibleToken
+    TestNFT: TestNonFungibleToken
+  devnet_only_contracts: [TestToken, TestNFT, TestMultiToken, TestUsdc, TestUsdWithdrawalOutputBuilder]
+  commands:
+    create: { summary: "Create a project from cartesi/application-templates." }
+    build: { summary: "Build the machine drives and boot the template machine.", requires_project_dir: true, notes: ["Rebuild after upgrading the CLI: emulator 0.22 does not load 0.21 machines."] }
+    run: { summary: "Start the local devnet (anvil + node + optional services) behind one port.", requires_project_dir: true, notes: ["Epochs close every --epoch-length blocks; claims, and therefore voucher execution, wait for the epoch to close. Use a small --epoch-length for quick tests."] }
+    send: { summary: "Send an input through the InputBox.", requires_project_dir: true, devnet_only: true, notes: ["Run it from the project directory or pass --rpc-url; otherwise it prompts for the RPC URL."] }
+    deposit: { summary: "Deposit Ether or tokens through a portal (approvals included).", requires_project_dir: true, devnet_only: true }
+    "deposit ether": { summary: "Deposit Ether through the EtherPortal.", requires_project_dir: true, devnet_only: true, notes: ["The amount is in ether, as a decimal (e.g. 0.5): the CLI converts it with 18 decimals."] }
+    "deposit erc20": { summary: "Approve and deposit ERC-20 tokens through the Erc20Portal.", requires_project_dir: true, devnet_only: true, notes: ["The amount is in token units, as a decimal: the CLI reads the token's decimals() and converts it (parseUnits). The CLI approves the portal itself."] }
+    "deposit erc721": { summary: "Approve and deposit an ERC-721 token through the Erc721Portal.", requires_project_dir: true, devnet_only: true, notes: ["The token id is an integer. The CLI approves the portal itself."] }
+    "deposit erc1155-single": { summary: "Approve and deposit one ERC-1155 id through the Erc1155SinglePortal.", requires_project_dir: true, devnet_only: true, notes: ["Token id and amount are integers in base units. The CLI approves the portal itself."] }
+    "deposit erc1155-batch": { summary: "Approve and deposit several ERC-1155 ids through the Erc1155BatchPortal.", requires_project_dir: true, devnet_only: true, notes: ["Token ids and amounts are comma-separated integer lists of equal length. The CLI approves the portal itself."] }
+    withdraw: { summary: "Withdraw an account's funds from a foreclosed application.", requires_project_dir: true }
+    refund: { summary: "Refund a deposit that was not finalized before foreclosure.", requires_project_dir: true }
+    foreclose: { summary: "Foreclose the application (guardian only).", requires_project_dir: true }
+    status: { summary: "Show the local environment status.", notes: ["Avoid `--json` for status on this release: it fails on BigInt values."] }
+    logs: { summary: "Show logs of the node, its PRT nodes or named services." }
+    address-book: { summary: "Print contract addresses of the devnet." }
+    doctor: { summary: "Check the host requirements (Docker, buildx, ...)." }
+    hash: { summary: "Print the machine template hash of the build." , requires_project_dir: true }
+    shell: { summary: "Open a shell in the built machine.", requires_project_dir: true }
+    clean: { summary: "Delete cached build artifacts.", requires_project_dir: true }
+  notes:
+    - "`cartesi deploy` still exists but is a deprecated no-op; live deployment is `cartesi-rollups-cli deploy application`."
+
+contracts:
+  application_contract: IApplication
+  outputs_contract: Outputs
+  portals:
+    input: { contract: InputBox, function: addInput }
+    ether: { contract: EtherPortal, function: depositEther }
+    erc20: { contract: Erc20Portal, function: depositErc20Tokens, approve: erc20 }
+    erc721: { contract: Erc721Portal, function: depositErc721Token, approve: erc721 }
+    erc1155_single: { contract: Erc1155SinglePortal, function: depositSingleErc1155Token, approve: erc1155 }
+    erc1155_batch: { contract: Erc1155BatchPortal, function: depositBatchErc1155Token, approve: erc1155 }
+  removed_functions:
+    - { contract: Erc20Portal, signature: "depositERC20Tokens(address,address,uint256,bytes)", selector: "0x95854b81", removed_in: "rollups-contracts v3.0.0-alpha.7" }
+    - { contract: Erc721Portal, signature: "depositERC721Token(address,address,uint256,bytes,bytes)", selector: "0x28911e83", removed_in: "rollups-contracts v3.0.0-alpha.7" }
+    - { contract: Erc1155SinglePortal, signature: "depositSingleERC1155Token(address,address,uint256,uint256,bytes,bytes)", selector: "0xdec07dca", removed_in: "rollups-contracts v3.0.0-alpha.7" }
+    - { contract: Erc1155BatchPortal, signature: "depositBatchERC1155Token(address,address,uint256[],uint256[],bytes,bytes)", selector: "0x24d15c67", removed_in: "rollups-contracts v3.0.0-alpha.7" }
+  input_rules:
+    - "InputBox.addInput and every portal call revert unless the target is a deployed, non-foreclosed Application contract."
+    - "Portals read the InputBox from `app.getInputBox()`."
+    - "The maximum encoded input is 64 KiB."
+    - "Erc20Portal rejects fee-on-transfer tokens (the received amount must equal `value`)."
+  max_input_bytes: 65536
+  payload_layouts:
+    ether:
+      portal: EtherPortal
+      packed: [{ name: sender, type: address }, { name: value, type: uint256 }]
+      rest: raw
+      rest_name: exec_layer_data
+    erc20:
+      portal: Erc20Portal
+      packed: [{ name: token, type: address }, { name: sender, type: address }, { name: value, type: uint256 }]
+      rest: raw
+      rest_name: exec_layer_data
+    erc721:
+      portal: Erc721Portal
+      packed: [{ name: token, type: address }, { name: sender, type: address }, { name: token_id, type: uint256 }]
+      rest: abi
+      rest_types: [{ name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+    erc1155_single:
+      portal: Erc1155SinglePortal
+      packed: [{ name: token, type: address }, { name: sender, type: address }, { name: token_id, type: uint256 }, { name: value, type: uint256 }]
+      rest: abi
+      rest_types: [{ name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+    erc1155_batch:
+      portal: Erc1155BatchPortal
+      packed: [{ name: token, type: address }, { name: sender, type: address }]
+      rest: abi
+      rest_types: [{ name: token_ids, type: "uint256[]" }, { name: values, type: "uint256[]" }, { name: base_layer_data, type: bytes }, { name: exec_layer_data, type: bytes }]
+  payload_notes:
+    - "The application receives these payloads with msg_sender = the portal address."
+    - "There is no leading success byte (the v1 ERC-20 payload had one)."
+    - "The node JSON-RPC names the same metadata fields application_contract, sender and index in decoded_data."
+  output_siblings: 63
+  factories:
+    application: ApplicationFactory
+    authority: AuthorityFactory
+    quorum: QuorumFactory
+    self_hosted: SelfHostedApplicationFactory
+    prt: DaveAppFactory
+  withdrawal_config: >-
+    (address guardian, uint8 log2LeavesPerAccount, uint8 log2MaxNumOfAccounts, uint64 accountsDriveStartIndex,
+    address withdrawalOutputBuilder); all zeros disables emergency withdrawal.
+  live_chain_group: [contracts_deployments, prt_deployments]
+
+outputs:
+  execute: "executeOutput"
+  validate: "validateOutput"
+  was_executed: "wasOutputExecuted"
+  proof_source: "cartesi_getOutput (JSON-RPC): raw_data, index, output_hashes_siblings"
+  notes:
+    - "The outputs root must be accepted on-chain first: that happens after the epoch closes, the claim is submitted and the claim staging period passes."
+    - "A voucher whose payload targets an address with no code reverts with TargetHasNoCode. A voucher with an empty payload and a value is a plain Ether transfer and can go to an EOA."
+    - "Each output executes at most once; check wasOutputExecuted first."
+    - "Alternative on a standalone node: cartesi-rollups-cli execute <app> <output-index>."
+
+guest:
+  rollup_http:
+    /notice: { purpose: "Verifiable output (validate on-chain with validateOutput)", body: '{"payload": "0x..."}' }
+    /voucher:
+      purpose: "On-chain call executed with executeOutput after the claim is accepted"
+      body: '{"destination": "0x<address>", "value": "0x<uint256 hex, optional>", "payload": "0x<calldata>"}'
+      rule: >-
+        `value` is optional (omit it for 0). When present it must be 0x-hex with an even number of digits,
+        e.g. 0x00 or a 64-digit word: "0x0" is rejected with HTTP 400 'Odd number of digits'.
+    /delegate-call-voucher: { purpose: "DELEGATECALL from the Application contract, executed with executeOutput", body: '{"destination": "0x<address>", "payload": "0x<calldata>"}' }
+    /report: { purpose: "Diagnostic output; not verifiable on-chain", body: '{"payload": "0x..."}' }
+    /exception: { purpose: "Fatal error; rejects the current input", body: '{"payload": "0x..."}' }
+  metadata_fields: [chain_id, app_contract, msg_sender, block_number, block_timestamp, prev_randao, input_index]
+  notes:
+    - "Guests talk to the rollup HTTP server of machine-guest-tools 0.18 at $ROLLUP_HTTP_SERVER_URL (POST /finish to get the next request)."
+    - "Advance requests carry metadata and a 0x-hex payload; inspect requests carry only a payload."
+
+node:
+  version_note: "rollups-node v2.0.0-alpha.14 publishes no Docker image; `cartesi run` uses cartesi/rollups-runtime 0.12.0-alpha.45."
+  jsonrpc_url: "http://127.0.0.1:10011/rpc"
+  inspect_url: "http://127.0.0.1:10012/inspect/{application}"
+  telemetry: "http://127.0.0.1:10000 (/livez, /readyz: service readiness only, not application health)"
+  default_block: finalized
+  jsonrpc:
+    rules:
+      transport: "HTTP POST to /rpc, JSON-RPC 2.0. `rpc.discover` returns the OpenRPC spec."
+      params: >-
+        By name (object, recommended) or by position (array). Positional params follow the OpenRPC order. Unknown
+        names are ignored, so a missing required name such as `application` returns -32602.
+      application: "Every app-scoped method takes `application`: the application name or its address."
+      indexes: "Indexes are 0x-prefixed hex strings (epoch_index, input_index, output_index, ...). Decimal numbers are rejected."
+      paging: "`limit` and `offset` are JSON numbers (default limit 50, maximum 10000); `descending` is a boolean. There is no cursor."
+      results: "Single items: {data}. Lists: {data: [...], pagination: {total_count, limit, offset}}. uint64 values in results are 0x-hex strings."
+      limits: "1 MiB request body (HTTP 413); 10 MiB response budget per HTTP request (-31003); batches of 1-100 entries (-32040); summed list limits per batch <= 10000 (-31004)."
+    error_notes:
+      "-31001": "Resource not found (the application exists; the item does not yet). Safe to poll."
+      "-31002": "Application not found: a configuration error that retrying will not fix."
+      "-31003": "Response size budget exceeded: retry the entry alone or in a smaller batch."
+      "-31004": "Batch list-work budget exceeded: lower the summed limits."
+      "-32602": "Invalid params (wrong names, decimal instead of hex index, ...)."
+      "-32040": "Invalid batch size (1-100 entries)."
+      "-32070": "Request timed out: narrow the query."
+      "-32601": "Method not found."
+      "-32603": "Internal node error: alarm or back off; never poll on it."
+    returns:
+      cartesi_getOutput: "Output: raw_data, index, hash, output_hashes_siblings, execution_transaction_hash, decoded_data"
+      cartesi_getExecutedOutputCount: "hex string (monotone)"
+      cartesi_getPendingExecutableOutputCount: "hex string (gauge)"
+      cartesi_getNodeInfo: "{chain_id (hex), version, default_block}"
+    status_notes:
+      ApplicationStatus: "Only OK and FAILED are non-terminal (FAILED can recover). DIVERGED, CORRUPTED, GUEST_EXCEPTION, MACHINE_HALTED, MCYCLE_OVERFLOW, UNEXPECTED_YIELD and INVALID_OUTPUTS_ROOT are terminal."
+      EpochStatus: "CLAIM_ACCEPTED, CLAIM_REJECTED and CLAIM_FORECLOSED are terminal and never regress."
+    executed_outputs_sync: >-
+      Poll cartesi_getExecutedOutputCount and re-query cartesi_listOutputs with executed=false. Never use an output
+      index or offset as a resume cursor.
+
+inspect:
+  method: POST
+  request: "POST /inspect/<application name or address> with the raw payload bytes as the body. The GET form no longer exists."
+  response: "{status: Accepted|Rejected|Exception|MachineHalted|Failed, error?, exception_data?, reports: [{payload}], processed_input_count}"
+  max_bytes: 2097152
+  notes:
+    - "processed_input_count is a plain JSON number (JSON-RPC counts are hex)."
+    - "Report payloads are 0x-hex."
+  errors: "404: unknown application. 503: machine not ready, application foreclosed, or inspect capacity reached."
+
+deploy:
+  local: "`cartesi run` deploys the application on the devnet automatically."
+  default_chain_id: 11155111
+  template_path: .cartesi/image
+  live_command: "cartesi-rollups-cli deploy application <name> <template-path>"
+  withdrawal_config_json: >-
+    {"guardian": "0x...", "log2_leaves_per_account": N, "log2_max_num_of_accounts": N,
+    "accounts_drive_start_index": N, "withdrawal_output_builder": "0x..."}
+  node_process: "The standalone `cartesi-rollups-node` runs every role (reader, advancer, claimer, validator, JSON-RPC, inspect) and always starts PRT."
+  required_env:
+    - "CARTESI_BLOCKCHAIN_ID: the chain id"
+    - "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT: an RPC endpoint for that chain"
+    - "CARTESI_DATABASE_CONNECTION: a PostgreSQL connection string (one node deployment per database)"
+    - "CARTESI_AUTH_KIND (private_key | private_key_file | mnemonic | mnemonic_file | aws; default mnemonic) and the matching CARTESI_AUTH_PRIVATE_KEY / _MNEMONIC (+ _MNEMONIC_ACCOUNT_INDEX) / _AWS_KMS_KEY_ID: the claimer signer"
+    - "CARTESI_PRT_AUTH_KIND and the matching CARTESI_PRT_AUTH_*: the PRT signer. Required whenever claim submission is on, even for Authority and Quorum apps; use a different address from the claimer"
+  defaults:
+    - "CARTESI_BLOCKCHAIN_DEFAULT_BLOCK=finalized"
+    - "JSON-RPC on :10011 (/rpc), inspect on :10012 (/inspect/<app>), telemetry on :10000 (/livez, /readyz)"
+  upgrade_note: "Upgrading a node to v2.0.0-alpha.14 needs a fresh database (`cartesi-rollups-cli db init`)."
+  no_such_variables: [CARTESI_EPOCH_LENGTH, CARTESI_BLOCKCHAIN_WS_ENDPOINT]
+  notes:
+    - "Use one submitting process per signer: never send transactions from the node's signer with the CLI or another wallet."
+    - "rollups-node v2.0.0-alpha.14 ships .deb packages only (no Docker image). The Mugen deployment-setup `main` branch still runs node alpha.12."
+    - "Consensus choices: Authority (one owner signs claims), Quorum (a validator set; `cartesi-rollups-cli deploy quorum --validator ...`), PRT (permissionless fraud proofs, `--prt`)."
+    - "--epoch-length is a hidden flag of `deploy application` (default 10 blocks); --claim-staging-period defaults to 0 (immediate acceptance)."
+
+deprecations:
+  - { what: "cartesi deploy", replacement: "cartesi-rollups-cli deploy application", note: "deprecated no-op in CLI 2.0.0-alpha.42" }
+  - { what: "GraphQL API", replacement: "JSON-RPC at /rpc", note: "removed in rollups-node v2" }
+  - { what: "GET /inspect/<payload>", replacement: "POST /inspect/<application> with a raw body" }
+  - { what: "executeVoucher / wasVoucherExecuted", replacement: "executeOutput / wasOutputExecuted" }
+
+sequencer:
+  status: experimental
+  version: v0.1.0-alpha.11
+  public_url: "http://127.0.0.1:3000"
+  internal_listener: "127.0.0.1:3001 (unauthenticated; never expose it)"
+  public_routes: ["POST /tx", "GET /fee", "GET /nonce", "GET /domain"]
+  excluded_routes: ["/history", "/historical-l1-inputs", "/ws/subscribe", "/latest_snapshot", "/finalized_snapshot", "/finalized_state", "/finalized_state/digest"]
+  eip712:
+    domain_fields: [{ name: name, type: string }, { name: version, type: string }, { name: chainId, type: uint256 }, { name: verifyingContract, type: address }]
+    name: CartesiAppSequencer
+    version: "1"
+    primary_type: UserOp
+    fields: [{ name: nonce, type: uint32 }, { name: max_fee, type: uint16 }, { name: data, type: bytes }]
+    verifying_contract: application address
+    sender_note: "The sender is recovered from the 65-byte signature; it is not part of the signed data. v may be 0, 1, 27, 28 or >= 35."
+  body_limit_bytes: 4096
+  fee_note: >-
+    Fees are log-space exponents: n means (129/128)^n smallest units of the app's fee token. The op pays the frame fee,
+    not max_fee. Use `suggested_max_fee` from GET /fee as max_fee.
+  nonce_note: >-
+    GET /nonce returns a hint, not a reservation. Each included op advances the sender's nonce by exactly 1, even when
+    the app action fails. 4294967295 means exhausted.
+  errors:
+    - { status: 400, code: BAD_REQUEST, meaning: "Malformed body, or data longer than the app's maximum method payload.", action: "Fix the request shape; check data length against the app's limit." }
+    - { status: 400, code: INVALID_SIGNATURE, meaning: "The recovered signer is not `sender`, or the signature is not 65 bytes.", action: "Re-sign the exact typed data with the sender's key; check the domain (chainId, verifyingContract = app address)." }
+    - { status: 413, code: PAYLOAD_TOO_LARGE, meaning: "Request body over 4096 bytes.", action: "Shrink data." }
+    - { status: 422, code: EXECUTION_REJECTED, meaning: "Bad nonce, max_fee below the frame fee, or no fee balance.", action: "Read the message: on 'bad nonce' re-query GET /nonce; on a fee error re-read GET /fee; with no balance, deposit through the Erc20Portal first. A rejected op changes nothing." }
+    - { status: 429, code: OVERLOADED, meaning: "Queue full.", action: "Back off and resubmit the same signed op." }
+    - { status: 500, code: INTERNAL_ERROR, meaning: "Sequencer fault (fixed message).", action: "Check the sequencer logs; resubmit later." }
+    - { status: 503, code: UNAVAILABLE, meaning: "No open frame or the sequencer is not ready.", action: "Wait and retry; check that the L1 safe head is moving." }
+  exit_codes:
+    - { code: 0, meaning: clean exit, action: "Nothing to do." }
+    - { code: 10, meaning: "restart requested (expect a recovery boot)", action: "Restart the process." }
+    - { code: 20, meaning: transient failure, action: "Retry with backoff. `setup` exits 20 until the app deployment block is at or below the L1 safe head." }
+    - { code: 30, meaning: terminal failure, action: "Operator action required: read the logs before restarting." }
+    - { code: 40, meaning: "work left past the checkpoint", action: "Wipe the data dir and run `setup --recovery`." }
+    - { code: 1, meaning: unclassified error, action: "Read the logs." }
+  subcommands: [setup, run, flush-mempool]
+  env:
+    setup:
+      - "CARTESI_SEQUENCER_BLOCKCHAIN_HTTP_ENDPOINT (required; https unless loopback)"
+      - "CARTESI_SEQUENCER_BLOCKCHAIN_ID (required; checked against the RPC and pinned)"
+      - "CARTESI_SEQUENCER_APP_ADDRESS (required; also the EIP-712 verifyingContract)"
+      - "CARTESI_SEQUENCER_BATCH_SUBMITTER_ADDRESS (required; must equal the sequencer address compiled into the canonical machine)"
+      - "CARTESI_SEQUENCER_FEE_ORACLE_FIXED_LOG_GAS_PRICE (required on chains other than 1 and 11155111)"
+      - "CARTESI_SEQUENCER_DATA_DIR (default sequencer-data)"
+    run:
+      - "CARTESI_SEQUENCER_BLOCKCHAIN_HTTP_ENDPOINT (required)"
+      - "CARTESI_SEQUENCER_AUTH_PRIVATE_KEY or CARTESI_SEQUENCER_AUTH_PRIVATE_KEY_FILE (exactly one; the batch submitter key)"
+      - "CARTESI_SEQUENCER_DATA_DIR (same as setup)"
+      - "CARTESI_SEQUENCER_HTTP_ADDR (default 127.0.0.1:3000)"
+      - "CARTESI_SEQUENCER_INTERNAL_HTTP_ADDR (default 127.0.0.1:3001; keep it private)"
+    always:
+      - "CARTESI_SEQUENCER_ALLOW_INSECURE_RPC=true when the RPC is not on loopback (set it on every subcommand)"
+  fee_oracle_note: "Chains 1 and 11155111 use a Uniswap V3 TWAP oracle; any other chain (devnet included) needs CARTESI_SEQUENCER_FEE_ORACLE_FIXED_LOG_GAS_PRICE."
+  gotchas:
+    - "Use a dedicated batch-submitter address equal to the sequencer address compiled into the canonical machine; nothing checks this at runtime, and setup refuses a submitter with unsettled nonces."
+    - "Set CARTESI_SEQUENCER_ALLOW_INSECURE_RPC=true on every subcommand when the RPC is not on loopback (e.g. http://anvil:8545 in Compose)."
+    - "Use the fixed fee oracle on chains other than 1 and 11155111."
+    - "Keep the L1 safe head moving (anvil --block-time): the frame clock needs 5 new safe blocks, and a stalled safe head trips the stale/danger logic."
+    - "The public listener is :3000; the internal :3001 is unauthenticated and must never be exposed."
+    - "The released wallet-sequencer binary uses the Sepolia config; the devnet binary (wallet-sequencer-devnet) must be built from source."
+    - "Stop and disable the sequencer before a guardian forecloses the app."
+    - "No sequencer Docker image is published (only the watchdog)."
+  flow_rules:
+    - "Deposit through the Erc20Portal first (a direct input): fees are paid from that balance, so user ops fail with no balance."
+    - "Keep only one operation in flight per sender; on a timeout, resubmit the same signed op."
+    - "Pin the expected EIP-712 domain in the client and assert GET /domain equals it; never sign whatever the server returns."
+  notes:
+    - "Sequencer v0.1.0-alpha.11 was never tested upstream against a rollups-node release; treat this integration as experimental."
+    - "Internal routes, history and recovery tooling are out of scope until sequencer PR #59 is released (it changes them)."
+
+sources:
+  - "cartesi/rollups-node v2.0.0-alpha.14: internal/jsonrpc/jsonrpc-discover.json, internal/inspect/, internal/config/generate/Config.toml, cmd/cartesi-rollups-cli/"
+  - "cartesi/rollups-contracts v3.0.0-alpha.10: release assets (artifacts, deployment addresses); src/common/InputEncoding.sol, src/common/Outputs.sol, src/dapp/IApplication.sol"
+  - "cartesi/dave v3.0.0-alpha.6: release assets (contract artifacts, deployment addresses, anvil devnet state)"
+  - "@cartesi/cli 2.0.0-alpha.42: --help of every command, address-book --json; apps/cli/src/ (wallet.ts, prt.ts, withdrawal.ts)"
+  - "cartesi/sequencer v0.1.0-alpha.11: README.md, openapi.yaml, sequencer/src/commands/config.rs, sequencer-core/src/"
+  - "cartesi/machine-guest-tools v0.18.x: rollup-http/rollup-http-server/src/"
+
+upstream:
+  chain_names:
+    "1": Ethereum mainnet
+    "10": OP mainnet
+    "8453": Base mainnet
+    "42161": Arbitrum One
+    "11155111": Ethereum Sepolia
+    "11155420": OP Sepolia
+    "84532": Base Sepolia
+    "421614": Arbitrum Sepolia
+    "31337": Devnet (cartesi run)
+  sources:
+    contracts_artifacts: { kind: github_asset, repo: cartesi/rollups-contracts, tag: v3.0.0-alpha.10, asset: cartesi-rollups-contracts-3.0.0-alpha.10-artifacts.tar.gz }
+    contracts_deployments: { kind: github_asset, repo: cartesi/rollups-contracts, tag: v3.0.0-alpha.10, asset: cartesi-rollups-contracts-3.0.0-alpha.10-deployment-addresses.tar.gz }
+    prt_artifacts: { kind: github_asset, repo: cartesi/dave, tag: v3.0.0-alpha.6, asset: cartesi-rollups-prt-3.0.0-alpha.6-contract-artifacts.tar.gz }
+    prt_deployments: { kind: github_asset, repo: cartesi/dave, tag: v3.0.0-alpha.6, asset: cartesi-rollups-prt-3.0.0-alpha.6-deployment-addresses.tar.gz }
+    devnet_state: { kind: github_asset, repo: cartesi/dave, tag: v3.0.0-alpha.6, asset: cartesi-rollups-prt-3.0.0-alpha.6-anvil-1.5.1.tar.gz }
+    node_openrpc: { kind: github_file, repo: cartesi/rollups-node, tag: v2.0.0-alpha.14, path: internal/jsonrpc/jsonrpc-discover.json }
+    sequencer_openapi: { kind: github_file, repo: cartesi/sequencer, tag: v0.1.0-alpha.11, path: openapi.yaml }
+    cli: { kind: npm_cli, package: "@cartesi/cli", version: "2.0.0-alpha.42", help: commander, runner_image: "node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb" }
+    node_cli: { kind: deb_cli, repo: cartesi/rollups-node, tag: v2.0.0-alpha.14, asset: cartesi-rollups-node-v2.0.0-alpha.14_amd64.deb, binary: cartesi-rollups-cli, runner_image: "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e" }
+  outputs:
+    abis:
+      - source: contracts_artifacts
+        format: forge
+        dest: contracts/abi
+        contracts: [InputBox, EtherPortal, Erc20Portal, Erc721Portal, Erc1155SinglePortal, Erc1155BatchPortal, IApplication, ApplicationFactory, AuthorityFactory, QuorumFactory, SelfHostedApplicationFactory, IAuthority, IQuorum, IConsensus, Outputs, Inputs, IERC20, IERC721, IERC1155, TestFungibleToken, TestNonFungibleToken, TestMultiToken, TestUsdc, RefundOutputBuilder, UsdWithdrawalOutputBuilderFactory]
+      - source: prt_artifacts
+        format: forge
+        dest: prt/abi
+        contracts: [DaveAppFactory, DaveConsensus]
+    deployments:
+      - { source: contracts_deployments, format: forge-deployments }
+      - { source: prt_deployments, format: forge-deployments }
+      - { source: devnet_state, format: forge-deployments, chain: 31337 }
+    devnet_state: { source: devnet_state, member: state.json, chain: 31337 }
+    files:
+      - { source: node_openrpc, dest: node/jsonrpc-discover.json }
+      - { source: sequencer_openapi, dest: sequencer/openapi.yaml }
+    cli: { source: cli, dest: cli }
+    node_cli: { source: node_cli, dest: node-cli }

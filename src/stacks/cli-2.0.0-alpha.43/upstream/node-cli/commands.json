@@ -1,0 +1,5915 @@
+{
+ "cli": "cartesi-rollups-cli",
+ "commands": {
+  "": {
+   "arguments": [],
+   "description": "Command line interface for the Cartesi Rollups Node",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for cartesi-rollups-cli",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "version for cartesi-rollups-cli",
+     "flags": "--version",
+     "long": "--version",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Application management related commands",
+     "name": "app",
+     "usage": "app"
+    },
+    {
+     "description": "[Experimental] Read on-chain contract state directly via eth_call and eth_getLogs",
+     "name": "contract",
+     "usage": "contract"
+    },
+    {
+     "description": "Database management related commands",
+     "name": "db",
+     "usage": "db"
+    },
+    {
+     "description": "Deploy Contracts and Applications",
+     "name": "deploy",
+     "usage": "deploy"
+    },
+    {
+     "description": "Deposit assets into an application through a portal",
+     "name": "deposit",
+     "usage": "deposit"
+    },
+    {
+     "description": "Execute a proven application output",
+     "name": "execute",
+     "usage": "execute"
+    },
+    {
+     "description": "Foreclose an application (guardian-only)",
+     "name": "foreclose",
+     "usage": "foreclose"
+    },
+    {
+     "description": "Calls inspect API",
+     "name": "inspect",
+     "usage": "inspect"
+    },
+    {
+     "description": "Anchor the accounts-drive Merkle root on a foreclosed application",
+     "name": "prove-drive-root",
+     "usage": "prove-drive-root"
+    },
+    {
+     "description": "Read the node state from the database",
+     "name": "read",
+     "usage": "read"
+    },
+    {
+     "description": "Refund an unfinalized deposit from a foreclosed application",
+     "name": "refund",
+     "usage": "refund"
+    },
+    {
+     "description": "Sends a rollups input transaction to the ethereum provider",
+     "name": "send",
+     "usage": "send"
+    },
+    {
+     "description": "Validates a notice",
+     "name": "validate",
+     "usage": "validate"
+    },
+    {
+     "description": "Withdraw the funds of a single account from a foreclosed application",
+     "name": "withdraw",
+     "usage": "withdraw"
+    }
+   ],
+   "usage": "cartesi-rollups-cli [command]"
+  },
+  "app": {
+   "arguments": [],
+   "description": "Application management related commands",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for app",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Manages application execution parameters",
+     "name": "execution-parameters",
+     "usage": "execution-parameters"
+    },
+    {
+     "description": "Lists all applications",
+     "name": "list",
+     "usage": "list"
+    },
+    {
+     "description": "Register an existing application on the node",
+     "name": "register",
+     "usage": "register"
+    },
+    {
+     "description": "Remove registered applications",
+     "name": "remove",
+     "usage": "remove"
+    },
+    {
+     "description": "Display application status or set the enabled flag",
+     "name": "status",
+     "usage": "status"
+    }
+   ],
+   "usage": "cartesi-rollups-cli app [command]"
+  },
+  "app execution-parameters": {
+   "arguments": [],
+   "description": "Manages application execution parameters",
+   "environment": [],
+   "examples": "# Read execution parameters\ncartesi-rollups-cli app execution-parameters get echo-dapp parameter\n# Set execution parameters\ncartesi-rollups-cli app execution-parameters set echo-dapp parameter value\n# List\ncartesi-rollups-cli app execution-parameters list echo-dapp\n# Save\ncartesi-rollups-cli app execution-parameters dump echo-dapp > echo-dapp-params.json\n# Load\ncartesi-rollups-cli app execution-parameters load echo-dapp < echo-dapp-params.json\n\nNote: Duration values can be set using time suffixes (e.g., \"11s\", \"1m\", \"1h\", or \"1h20m0.5s\").\n      When using 'dump' and 'load', durations are represented in nanoseconds.\n\n      Snapshot policy is one of: NONE, EVERY_INPUT, EVERY_EPOCH",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for execution-parameters",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Dump execution parameters as a JSON object",
+     "name": "dump",
+     "usage": "dump"
+    },
+    {
+     "description": "Get a specific configuration parameter",
+     "name": "get",
+     "usage": "get"
+    },
+    {
+     "description": "List all configuration parameters",
+     "name": "list",
+     "usage": "list"
+    },
+    {
+     "description": "Load configuration from stdin",
+     "name": "load",
+     "usage": "load"
+    },
+    {
+     "description": "Set a specific configuration parameter",
+     "name": "set",
+     "usage": "set"
+    }
+   ],
+   "usage": "cartesi-rollups-cli app execution-parameters [flags]"
+  },
+  "app execution-parameters dump": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Dump execution parameters as a JSON object",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for dump",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app execution-parameters dump [application] [flags]"
+  },
+  "app execution-parameters get": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "parameter",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Get a specific configuration parameter",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for get",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app execution-parameters get [application] [parameter] [flags]"
+  },
+  "app execution-parameters list": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "List all configuration parameters",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for list",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app execution-parameters list [application] [flags]"
+  },
+  "app execution-parameters load": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Load configuration from stdin",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for load",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app execution-parameters load [application] [flags]"
+  },
+  "app execution-parameters set": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "parameter",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "value",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Set a specific configuration parameter",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for set",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app execution-parameters set [application] [parameter] [value] [flags]"
+  },
+  "app list": {
+   "arguments": [],
+   "description": "Lists all applications",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# List all registered applications:\ncartesi-rollups-cli app list",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for list",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app list [flags]"
+  },
+  "app register": {
+   "arguments": [],
+   "description": "Register an existing application on the node",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "Enable machine hash check",
+     "name": "CARTESI_FEATURE_MACHINE_HASH_CHECK_ENABLED"
+    }
+   ],
+   "examples": "# Adds an application to Rollups Node:\ncartesi-rollups-cli app register -n echo-dapp -a 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF -t applications/echo-dapp",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application contract address",
+     "flags": "-a, --address string",
+     "long": "--address",
+     "short": "-a",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Consensus claim staging period in blocks. (DO NOT USE IN PRODUCTION)",
+     "flags": "--claim-staging-period uint",
+     "long": "--claim-staging-period",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application IConsensus Address. (DO NOT USE IN PRODUCTION)",
+     "flags": "-c, --consensus string",
+     "long": "--consensus",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Registers the application with enabled=false",
+     "flags": "-d, --disabled",
+     "long": "--disabled",
+     "short": "-d",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Consensus Epoch length. (DO NOT USE IN PRODUCTION)",
+     "flags": "-e, --epoch-length uint",
+     "long": "--epoch-length",
+     "short": "-e",
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON encoded execution parameters of the application. Default values will be used if not defined.",
+     "flags": "--execution-parameters-file string",
+     "long": "--execution-parameters-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for register",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "true",
+     "description": "Enable or disable machine hash check (DO NOT DISABLE IN PRODUCTION)",
+     "flags": "--machine-hash-check",
+     "long": "--machine-hash-check",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application name",
+     "flags": "-n, --name string",
+     "long": "--name",
+     "short": "-n",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Prints the application data as JSON",
+     "flags": "-j, --print-json",
+     "long": "--print-json",
+     "short": "-j",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Register as PRT application.",
+     "flags": "--prt",
+     "long": "--prt",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application template hash. (DO NOT USE IN PRODUCTION)",
+     "flags": "-H, --template-hash string",
+     "long": "--template-hash",
+     "short": "-H",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application template URI",
+     "flags": "-t, --template-path string",
+     "long": "--template-path",
+     "short": "-t",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app register [flags]"
+  },
+  "app remove": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Remove registered applications",
+   "environment": [],
+   "examples": "cartesi-rollups-cli app remove echo-dapp --allow-abandonment\ncartesi-rollups-cli app remove echo-dapp --allow-abandonment --yes --timeout 10m",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Acknowledge abandoned work, protection and alerts",
+     "flags": "--allow-abandonment",
+     "long": "--allow-abandonment",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for remove",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "10m0s",
+     "description": "Timeout for database access and deletion",
+     "flags": "--timeout duration",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip the confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app remove [app-name-or-address] [flags]"
+  },
+  "app status": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "new-status",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Display application status or set the enabled flag",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Get application status:\ncartesi-rollups-cli app status echo-dapp\n\n# Set application status:\ncartesi-rollups-cli app status echo-dapp enabled\ncartesi-rollups-cli app status echo-dapp disabled\n\n# After repairing the cause, re-enable a FAILED application without a prompt:\ncartesi-rollups-cli app status echo-dapp enabled --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for status",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompts",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli app status [app-name-or-address] [new-status] [flags]"
+  },
+  "contract": {
+   "arguments": [],
+   "description": "[Experimental] Read on-chain contract state directly via eth_call and eth_getLogs",
+   "environment": [
+    {
+     "description": "Ethereum RPC endpoint URL",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for contract",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Query application contract state (IApplication)",
+     "name": "app",
+     "usage": "app"
+    },
+    {
+     "description": "Read a commitment's on-chain state from the current tournament",
+     "name": "commitment",
+     "usage": "commitment"
+    },
+    {
+     "description": "Query consensus contract state (auto-detects Authority/Quorum/DaveConsensus)",
+     "name": "consensus",
+     "usage": "consensus"
+    },
+    {
+     "description": "Show epoch history (claims, sealed epochs, events)",
+     "name": "epoch",
+     "usage": "epoch"
+    },
+    {
+     "description": "Query InputBox contract state (total inputs for application)",
+     "name": "inputbox",
+     "usage": "inputbox"
+    },
+    {
+     "description": "Inspect a specific tournament match",
+     "name": "match",
+     "usage": "match"
+    },
+    {
+     "description": "Check output execution status",
+     "name": "output",
+     "usage": "output"
+    },
+    {
+     "description": "Full diagnostic snapshot (composes app + consensus + inputbox + root tournament)",
+     "name": "summary",
+     "usage": "summary"
+    },
+    {
+     "description": "Query tournament contract state (PRT dispute resolution)",
+     "name": "tournament",
+     "usage": "tournament"
+    }
+   ],
+   "usage": "cartesi-rollups-cli contract [flags]"
+  },
+  "contract app": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Query application contract state (IApplication)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for app",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract app <application-address> [flags]"
+  },
+  "contract commitment": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "commitment-hash",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Read a commitment's on-chain state from the current tournament",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for commitment",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract commitment <application-address> <commitment-hash> [flags]"
+  },
+  "contract consensus": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Query consensus contract state (auto-detects Authority/Quorum/DaveConsensus)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for consensus",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract consensus <application-address> [flags]"
+  },
+  "contract epoch": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Show epoch history (claims, sealed epochs, events)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": "-1",
+     "description": "Start block for event scan (default: deployment block)",
+     "flags": "--from-block int",
+     "long": "--from-block",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for epoch",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of events to display",
+     "flags": "--limit int",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    },
+    {
+     "choices": null,
+     "default": "-1",
+     "description": "End block for event scan (default: pinned block)",
+     "flags": "--to-block int",
+     "long": "--to-block",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract epoch <application-address> [flags]"
+  },
+  "contract inputbox": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Query InputBox contract state (total inputs for application)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for inputbox",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract inputbox <application-address> [flags]"
+  },
+  "contract match": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "match-id-hash",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Inspect a specific tournament match",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for match",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract match <application-address> <match-id-hash> [flags]"
+  },
+  "contract output": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "output-index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Check output execution status",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for output",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract output <application-address> [output-index] [flags]"
+  },
+  "contract summary": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Full diagnostic snapshot (composes app + consensus + inputbox + root tournament)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for summary",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract summary <application-address> [flags]"
+  },
+  "contract tournament": {
+   "arguments": [
+    {
+     "name": "application-address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "tournament-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Query tournament contract state (PRT dispute resolution)",
+   "environment": [],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": "latest",
+     "description": "Query view functions at this block number (default: latest, pinned at startup)",
+     "flags": "--block string",
+     "long": "--block",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Machine-readable JSON output",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "30s",
+     "description": "Context deadline for the entire command execution",
+     "flags": "--timeout string",
+     "long": "--timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Resolve block numbers to wall-clock times (extra RPC calls)",
+     "flags": "--timestamps",
+     "long": "--timestamps",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": "-1",
+     "description": "Inspect tournament for a specific epoch number (default: current sealed epoch)",
+     "flags": "--epoch int",
+     "long": "--epoch",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Show detailed event lists (commitments, matches, advances)",
+     "flags": "--events",
+     "long": "--events",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for tournament",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum events per type per tournament",
+     "flags": "--limit int",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    },
+    {
+     "choices": null,
+     "default": "100",
+     "description": "Maximum tournament nodes to visit in --tree traversal",
+     "flags": "--max-nodes int",
+     "long": "--max-nodes",
+     "short": null,
+     "takes_value": true,
+     "value": "<int>",
+     "value_required": true,
+     "value_type": "int"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Recursively traverse the full tournament hierarchy.",
+     "flags": "--tree",
+     "long": "--tree",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli contract tournament <application-address> [tournament-address] [flags]"
+  },
+  "db": {
+   "arguments": [],
+   "description": "Database management related commands",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for db",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Validate the Database Schema version",
+     "name": "check-version",
+     "usage": "check-version"
+    },
+    {
+     "description": "Initialize the Database Schema",
+     "name": "init",
+     "usage": "init"
+    }
+   ],
+   "usage": "cartesi-rollups-cli db [command]"
+  },
+  "db check-version": {
+   "arguments": [],
+   "description": "Validate the Database Schema version",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for check-version",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli db check-version [flags]"
+  },
+  "db init": {
+   "arguments": [],
+   "description": "Initialize the Database Schema",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for init",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Upgrade an existing database schema if one exists",
+     "flags": "--upgrade",
+     "long": "--upgrade",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli db init [flags]"
+  },
+  "deploy": {
+   "arguments": [],
+   "description": "Deploy Contracts and Applications",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Number of blocks between claim staging and acceptance. Zero permits immediate acceptance; choose the delay for your deployment.",
+     "flags": "--claim-staging-period uint",
+     "long": "--claim-staging-period",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for deploy",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Inline JSON object describing the WithdrawalConfig (see docs/withdrawal-config-guide.md). Omit to deploy without foreclosure.",
+     "flags": "--withdrawal-config string",
+     "long": "--withdrawal-config",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to a JSON file describing the WithdrawalConfig. Mutually exclusive with --withdrawal-config.",
+     "flags": "--withdrawal-config-file string",
+     "long": "--withdrawal-config-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Deploy a new application and register it into the database",
+     "name": "application",
+     "usage": "application"
+    },
+    {
+     "description": "Deploy a new authority contract",
+     "name": "authority",
+     "usage": "authority"
+    },
+    {
+     "description": "Deploy a new quorum contract",
+     "name": "quorum",
+     "usage": "quorum"
+    }
+   ],
+   "usage": "cartesi-rollups-cli deploy [flags]"
+  },
+  "deploy application": {
+   "arguments": [
+    {
+     "name": "application-name",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "template-path",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Deploy a new application and register it into the database",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "Input Box contract address",
+     "name": "CARTESI_CONTRACTS_INPUT_BOX_ADDRESS"
+    },
+    {
+     "description": "Application Factory address",
+     "name": "CARTESI_CONTRACTS_APPLICATION_FACTORY_ADDRESS"
+    },
+    {
+     "description": "Self Hosted Application Factory address",
+     "name": "CARTESI_CONTRACTS_SELF_HOSTED_APPLICATION_FACTORY_ADDRESS"
+    },
+    {
+     "description": "Dave Application Factory address",
+     "name": "CARTESI_CONTRACTS_DAVE_APP_FACTORY_ADDRESS"
+    }
+   ],
+   "examples": "# deploy both application and authority contracts together via self hosted application contract, then register the application\n - cartesi-rollups-cli deploy application echo-dapp applications/echo-dapp/\n\n# deploy an application contract using an existing consensus, then register the application\n - cartesi-rollups-cli deploy application echo-dapp applications/echo-dapp/ --consensus=0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n# deploy an application contract with a PRT consensus, then register the application\n - cli deploy application echo-dapp applications/echo-dapp/ --prt\n\n# deploy a PRT application with two sentry slots and a manager that can rotate their addresses\n - cartesi-rollups-cli deploy application echo-dapp applications/echo-dapp/ --prt --claim-staging-period=300 --sentry-manager=0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA --sentries=0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,0xCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC\n\n# deploy but don't register into the database\n - cartesi-rollups-cli deploy application echo-dapp applications/echo-dapp/ --register=false\n\n# deploy and register into the database, but disabled\n - cartesi-rollups-cli deploy application echo-dapp applications/echo-dapp/ --enable=false\n\n# deploy an application without a machine template path (both application-name and template-path may be omitted in this case)\n - cartesi-rollups-cli deploy application --template-hash=0x0000000000000000000000000000000000000000000000000000000000000000 --register=false",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Number of blocks between claim staging and acceptance. Zero permits immediate acceptance; choose the delay for your deployment.",
+     "flags": "--claim-staging-period uint",
+     "long": "--claim-staging-period",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": "10",
+     "description": "Epoch length",
+     "flags": "--epoch-length uint",
+     "long": "--epoch-length",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print results as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "0000000000000000000000000000000000000000000000000000000000000000",
+     "description": "Salt value for contract deployment",
+     "flags": "--salt string",
+     "long": "--salt",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print extra information",
+     "flags": "--verbose",
+     "long": "--verbose",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Inline JSON object describing the WithdrawalConfig (see docs/withdrawal-config-guide.md). Omit to deploy without foreclosure.",
+     "flags": "--withdrawal-config string",
+     "long": "--withdrawal-config",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to a JSON file describing the WithdrawalConfig. Mutually exclusive with --withdrawal-config.",
+     "flags": "--withdrawal-config-file string",
+     "long": "--withdrawal-config-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application owner address. If not defined, it will be derived from the auth method.",
+     "flags": "-o, --application-owner string",
+     "long": "--application-owner",
+     "short": "-o",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Authority Owner address. If not defined, it will be derived from the auth method.",
+     "flags": "-O, --authority-owner string",
+     "long": "--authority-owner",
+     "short": "-O",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Consensus address. A new authority consensus will be created if this field is left empty.",
+     "flags": "-c, --consensus string",
+     "long": "--consensus",
+     "short": "-c",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "true",
+     "description": "Start processing the application, requires 'register=true'.",
+     "flags": "-e, --enable",
+     "long": "--enable",
+     "short": "-e",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON encoded execution parameters of the application. Default values will be used if not defined.",
+     "flags": "--execution-parameters-file string",
+     "long": "--execution-parameters-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Application factory address. Default value is retrieved from configuration.",
+     "flags": "-f, --factory string",
+     "long": "--factory",
+     "short": "-f",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for application",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Deploy a PRT application.",
+     "flags": "--prt",
+     "long": "--prt",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "PRT Application factory address. Default value is retrieved from configuration.",
+     "flags": "--prt-factory string",
+     "long": "--prt-factory",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "true",
+     "description": "Register the application into the database",
+     "flags": "-r, --register",
+     "long": "--register",
+     "short": "-r",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "PRT only: initial sentry addresses in slot order (IDs start at 1). Repeat or comma-separate. Slot count cannot change.",
+     "flags": "--sentries strings",
+     "long": "--sentries",
+     "short": null,
+     "takes_value": true,
+     "value": "<strings>",
+     "value_required": true,
+     "value_type": "strings"
+    },
+    {
+     "choices": null,
+     "default": "0x0000000000000000000000000000000000000000",
+     "description": "PRT only: immutable sentry manager address. Zero disables address rotation, not sentry claims.",
+     "flags": "--sentry-manager string",
+     "long": "--sentry-manager",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Template hash. If not provided, it will be read from the template path",
+     "flags": "-H, --template-hash string",
+     "long": "--template-hash",
+     "short": "-H",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli deploy application [application-name] [template-path] [flags]"
+  },
+  "deploy authority": {
+   "arguments": [],
+   "description": "Deploy a new authority contract",
+   "environment": [
+    {
+     "description": "Authority Factory Address",
+     "name": "CARTESI_CONTRACTS_AUTHORITY_FACTORY_ADDRESS"
+    }
+   ],
+   "examples": "# deploy a new authority contract\n - cli deploy authority\n\n# deploy a new authority contract with a custom owner and factory address\n - cli deploy authority --authority-owner 0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA --authority-factory 0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Number of blocks between claim staging and acceptance. Zero permits immediate acceptance; choose the delay for your deployment.",
+     "flags": "--claim-staging-period uint",
+     "long": "--claim-staging-period",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": "10",
+     "description": "Epoch length",
+     "flags": "--epoch-length uint",
+     "long": "--epoch-length",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print results as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "0000000000000000000000000000000000000000000000000000000000000000",
+     "description": "Salt value for contract deployment",
+     "flags": "--salt string",
+     "long": "--salt",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print extra information",
+     "flags": "--verbose",
+     "long": "--verbose",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Inline JSON object describing the WithdrawalConfig (see docs/withdrawal-config-guide.md). Omit to deploy without foreclosure.",
+     "flags": "--withdrawal-config string",
+     "long": "--withdrawal-config",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to a JSON file describing the WithdrawalConfig. Mutually exclusive with --withdrawal-config.",
+     "flags": "--withdrawal-config-file string",
+     "long": "--withdrawal-config-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Authority Factory Address. If defined, epoch-length value will be used to create a new consensus",
+     "flags": "-F, --authority-factory string",
+     "long": "--authority-factory",
+     "short": "-F",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Authority Owner. If not defined, it will be derived from the auth method.",
+     "flags": "-O, --authority-owner string",
+     "long": "--authority-owner",
+     "short": "-O",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for authority",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli deploy authority [flags]"
+  },
+  "deploy quorum": {
+   "arguments": [],
+   "description": "Deploy a new quorum contract",
+   "environment": [
+    {
+     "description": "Quorum Factory Address",
+     "name": "CARTESI_CONTRACTS_QUORUM_FACTORY_ADDRESS"
+    }
+   ],
+   "examples": "# deploy a new quorum contract\n - cli deploy quorum --validator 0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n# deploy a new quorum contract with multiple validators and a custom factory address\n - cli deploy quorum --validator 0xAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA \\\n     --validator 0xBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB \\\n     --quorum-factory 0xCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Number of blocks between claim staging and acceptance. Zero permits immediate acceptance; choose the delay for your deployment.",
+     "flags": "--claim-staging-period uint",
+     "long": "--claim-staging-period",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": "10",
+     "description": "Epoch length",
+     "flags": "--epoch-length uint",
+     "long": "--epoch-length",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print results as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "0000000000000000000000000000000000000000000000000000000000000000",
+     "description": "Salt value for contract deployment",
+     "flags": "--salt string",
+     "long": "--salt",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print extra information",
+     "flags": "--verbose",
+     "long": "--verbose",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Inline JSON object describing the WithdrawalConfig (see docs/withdrawal-config-guide.md). Omit to deploy without foreclosure.",
+     "flags": "--withdrawal-config string",
+     "long": "--withdrawal-config",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to a JSON file describing the WithdrawalConfig. Mutually exclusive with --withdrawal-config.",
+     "flags": "--withdrawal-config-file string",
+     "long": "--withdrawal-config-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for quorum",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Quorum Factory Address. If not defined, it will be retrieved from configuration.",
+     "flags": "-F, --quorum-factory string",
+     "long": "--quorum-factory",
+     "short": "-F",
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Quorum validator address. Repeat this flag for multiple validators.",
+     "flags": "-v, --validator stringArray",
+     "long": "--validator",
+     "short": "-v",
+     "takes_value": true,
+     "value": "<stringArray>",
+     "value_required": true,
+     "value_type": "stringArray"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli deploy quorum [flags]"
+  },
+  "deposit": {
+   "arguments": [],
+   "description": "Deposit assets into an application through a portal",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for deposit",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Deposit ERC-20 tokens through the Erc20Portal",
+     "name": "erc20",
+     "usage": "erc20"
+    }
+   ],
+   "usage": "cartesi-rollups-cli deposit [command]"
+  },
+  "deposit erc20": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Deposit ERC-20 tokens through the Erc20Portal",
+   "environment": [
+    {
+     "description": "Database connection (only when an app name is passed)",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_MNEMONIC"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_PRIVATE_KEY"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_AWS_KMS_KEY_ID"
+    },
+    {
+     "description": "derived account index (mnemonic auth)",
+     "name": "CARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX"
+    }
+   ],
+   "examples": "# Deposit 100 units of a token through the Erc20Portal:\ncartesi-rollups-cli deposit erc20 echo-dapp \\\n  --portal 0x3332DE61a8BB9aC84893b2f552Fe81C9a6dC5419 \\\n  --token 0x7a051EDffC0884cd88d4a377F4C87BE074CF6c81 \\\n  --amount 100\n\n# Approve the portal first, then deposit:\ncartesi-rollups-cli deposit erc20 echo-dapp --portal 0x... --token 0x... --amount 100 --approve --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Token amount to deposit (decimal or 0x-prefixed)",
+     "flags": "--amount string",
+     "long": "--amount",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Approve the portal for --amount before depositing",
+     "flags": "--approve",
+     "long": "--approve",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "0x",
+     "description": "Extra execution-layer data",
+     "flags": "--exec-data string",
+     "long": "--exec-data",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for erc20",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Erc20Portal contract address",
+     "flags": "--portal string",
+     "long": "--portal",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "ERC-20 token contract address",
+     "flags": "--token string",
+     "long": "--token",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli deposit erc20 [app-name-or-address] [flags]"
+  },
+  "execute": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "output-index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Execute a proven application output",
+   "environment": [
+    {
+     "description": "Required for local output or application-name lookup",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Ethereum HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    }
+   ],
+   "examples": "# Execute output 5 with its proof from the local database:\ncartesi-rollups-cli execute echo-dapp 5\n\n# Export a proof from the node JSON-RPC API:\ncartesi-rollups-cli read outputs echo-dapp 5 --jsonrpc | jq '.data | {raw_data, output_hashes_siblings}' > output-proof.json\n\n# Execute the exported output without a database or node JSON-RPC connection:\ncartesi-rollups-cli execute 0x1234567890123456789012345678901234567890 5 --proof-file output-proof.json --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for execute",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON file with raw_data and output_hashes_siblings",
+     "flags": "--proof-file string",
+     "long": "--proof-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli execute [app-name-or-address] [output-index] [flags]"
+  },
+  "foreclose": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Foreclose an application (guardian-only)",
+   "environment": [
+    {
+     "description": "Database connection (only when an app name is passed)",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_MNEMONIC"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_PRIVATE_KEY"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_AWS_KMS_KEY_ID"
+    },
+    {
+     "description": "derived account index (mnemonic auth)",
+     "name": "CARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX"
+    }
+   ],
+   "examples": "# Foreclose by application name (guardian signs from CARTESI_AUTH_*):\ncartesi-rollups-cli foreclose echo-dapp\n\n# Foreclose by application address with the second derived mnemonic account as guardian:\nCARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX=1 cartesi-rollups-cli foreclose 0x7Ba726B1bc58b1fca5BD28fE3A752D57228891cC\n\n# Skip the confirmation prompt:\ncartesi-rollups-cli foreclose echo-dapp --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for foreclose",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli foreclose [app-name-or-address] [flags]"
+  },
+  "inspect": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "payload",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Calls inspect API",
+   "environment": [
+    {
+     "description": "Inspect API URL",
+     "name": "CARTESI_INSPECT_URL"
+    }
+   ],
+   "examples": "# Makes a request with \"hi\":\ncartesi-rollups-cli inspect echo-dapp \"hi\"\n\n# Makes a request with \"hi\" encoded as hex:\ncartesi-rollups-cli inspect echo-dapp 0x6869 --hex\n\n# Reads payload from stdin:\necho -n \"hi\" | cartesi-rollups-cli inspect echo-dapp",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for inspect",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Force interpretation of payload as hex.",
+     "flags": "-x, --hex",
+     "long": "--hex",
+     "short": "-x",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "http://localhost:10012/",
+     "description": "address used to connect to the inspect API",
+     "flags": "--inspect-url string",
+     "long": "--inspect-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli inspect  [app-name-or-address] [payload] [flags]"
+  },
+  "prove-drive-root": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Anchor the accounts-drive Merkle root on a foreclosed application",
+   "environment": [
+    {
+     "description": "Database connection (only when an app name is passed)",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_MNEMONIC"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_PRIVATE_KEY"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_AWS_KMS_KEY_ID"
+    },
+    {
+     "description": "derived account index (mnemonic auth)",
+     "name": "CARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX"
+    }
+   ],
+   "examples": "# Anchor the accounts-drive Merkle root from a JSON proof file:\ncartesi-rollups-cli prove-drive-root echo-dapp --proof-file ./drive-root-proof.json\n\n# Skip the confirmation prompt:\ncartesi-rollups-cli prove-drive-root echo-dapp --proof-file ./drive-root-proof.json --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for prove-drive-root",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to the JSON proof file emitted by the accounts-drive proof generation tool",
+     "flags": "--proof-file string",
+     "long": "--proof-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli prove-drive-root [app-name-or-address] [flags]"
+  },
+  "read": {
+   "arguments": [],
+   "description": "Read the node state from the database",
+   "environment": [],
+   "examples": "",
+   "global_options": [],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for read",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [
+    {
+     "description": "Reads commitments",
+     "name": "commitments",
+     "usage": "commitments"
+    },
+    {
+     "description": "Reads epochs",
+     "name": "epochs",
+     "usage": "epochs"
+    },
+    {
+     "description": "Reads inputs",
+     "name": "inputs",
+     "usage": "inputs"
+    },
+    {
+     "description": "Reads match advances",
+     "name": "match_advances",
+     "usage": "match_advances"
+    },
+    {
+     "description": "Reads matches",
+     "name": "matches",
+     "usage": "matches"
+    },
+    {
+     "description": "Reads outputs",
+     "name": "outputs",
+     "usage": "outputs"
+    },
+    {
+     "description": "Reads reports",
+     "name": "reports",
+     "usage": "reports"
+    },
+    {
+     "description": "Reads standing changes",
+     "name": "standing_changes",
+     "usage": "standing_changes"
+    },
+    {
+     "description": "Reads tournaments",
+     "name": "tournaments",
+     "usage": "tournaments"
+    },
+    {
+     "description": "Reads post-foreclosure withdrawal events",
+     "name": "withdrawals",
+     "usage": "withdrawals"
+    }
+   ],
+   "usage": "cartesi-rollups-cli read [command]"
+  },
+  "read commitments": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "epoch index",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "tournament address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "commitment",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads commitments",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific commitment:\ncartesi-rollups-cli read commitments echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19\n\n# Read all commitments:\ncartesi-rollups-cli read commitments echo-dapp\n\n# Read all commitments with filter:\ncartesi-rollups-cli read commitments echo-dapp --epoch-index 10 --tournament-address 0x0073a8637d98649717bdc02ecb439c80aa8a10d0\n\n# Read all commitments with pagination:\ncartesi-rollups-cli read commitments echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter commitments by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for commitments",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of commitments to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of commitments",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter commitments by tournament address (hex encoded)",
+     "flags": "--tournament-address string",
+     "long": "--tournament-address",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read commitments <application> [epoch index] [tournament address] [commitment] [flags]"
+  },
+  "read epochs": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "epoch index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads epochs",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific epoch:\ncartesi-rollups-cli read epochs echo-dapp 10\n\n# Read all epochs:\ncartesi-rollups-cli read epochs echo-dapp\n\n# Read all epochs with filter:\ncartesi-rollups-cli read epochs echo-dapp --status OPEN --status CLOSED\n\n# Read all epochs with pagination:\ncartesi-rollups-cli read epochs echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for epochs",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of epochs to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of epochs",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter epochs by status (OPEN, CLOSED, INPUTS_PROCESSED, CLAIM_COMPUTED, CLAIM_SUBMITTED, CLAIM_STAGED, CLAIM_ACCEPTED, CLAIM_REJECTED, CLAIM_FORECLOSED); may be specified multiple times",
+     "flags": "--status stringArray",
+     "long": "--status",
+     "short": null,
+     "takes_value": true,
+     "value": "<stringArray>",
+     "value_required": true,
+     "value_type": "stringArray"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read epochs <application> [epoch index] [flags]"
+  },
+  "read inputs": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "input index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads inputs",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific input:\ncartesi-rollups-cli read inputs echo-dapp 10\n\n# Read all inputs:\ncartesi-rollups-cli read inputs echo-dapp\n\n# Read all inputs with filters:\ncartesi-rollups-cli read inputs echo-dapp --epoch-index 10 --sender 0x95eac57f9d67c5e0f255d5a19eb5d3fd00cafa73\ncartesi-rollups-cli read inputs echo-dapp --transaction-hash 0x0000000000000000000000000000000000000000000000000000000000abc123\n\n# Read all inputs with pagination:\ncartesi-rollups-cli read inputs echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter inputs by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for inputs",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of inputs to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of inputs",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter inputs by sender address (hex encoded)",
+     "flags": "--sender string",
+     "long": "--sender",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter inputs by transaction hash (hex encoded)",
+     "flags": "--transaction-hash string",
+     "long": "--transaction-hash",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read inputs <application> [input index] [flags]"
+  },
+  "read match_advances": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "epoch index",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "tournament address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "ID hash",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "transaction hash log index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads match advances",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read one match advance by transaction hash and block log index:\ncartesi-rollups-cli read match_advances echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19 0xa24a91c7ce97fb16b2f679875966dc50f84747fd54e006763ed0dd702c260370 3\n\n# Read all advances for one match (includes each event's transaction hash and log index):\ncartesi-rollups-cli read match_advances echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19\n\n# Read all match advances with pagination:\ncartesi-rollups-cli read match_advances echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19 --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for match_advances",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of match advances to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of match advances",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read match_advances <application> <epoch index> <tournament address> <ID hash> [transaction hash log index] [flags]"
+  },
+  "read matches": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "epoch index",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "tournament address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "ID hash",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads matches",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific match:\ncartesi-rollups-cli read matches echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19\n\n# Read all matches:\ncartesi-rollups-cli read matches echo-dapp\n\n# Read all matches with filter:\ncartesi-rollups-cli read matches echo-dapp --epoch-index 10 --tournament-address 0x0073a8637d98649717bdc02ecb439c80aa8a10d0\n\n# Read all matches with pagination:\ncartesi-rollups-cli read matches echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter matches by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for matches",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of matches to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of matches",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter matches by tournament address (hex encoded)",
+     "flags": "--tournament-address string",
+     "long": "--tournament-address",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read matches <application> [epoch index] [tournament address] [ID hash] [flags]"
+  },
+  "read outputs": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "output index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads outputs",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific output:\ncartesi-rollups-cli read outputs echo-dapp 10\n\n# Read all outputs:\ncartesi-rollups-cli read outputs echo-dapp\n\n# Read all outputs with filters:\ncartesi-rollups-cli read outputs echo-dapp --epoch-index 10 --input-index 10 --output-type 0x237a816f --output-type 0x10321e8b --executed --voucher-address 0x95eac57f9d67c5e0f255d5a19eb5d3fd00cafa73\n\n# Read all outputs with pagination:\ncartesi-rollups-cli read outputs echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter outputs by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter outputs by execution status",
+     "flags": "--executed",
+     "long": "--executed",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for outputs",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter outputs by input index (decimal or hex encoded)",
+     "flags": "--input-index string",
+     "long": "--input-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of outputs to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of outputs",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter outputs by output type (first 4 bytes of raw data hex encoded); may be specified multiple times",
+     "flags": "--output-type stringArray",
+     "long": "--output-type",
+     "short": null,
+     "takes_value": true,
+     "value": "<stringArray>",
+     "value_required": true,
+     "value_type": "stringArray"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter outputs by voucher address (hex encoded)",
+     "flags": "--voucher-address string",
+     "long": "--voucher-address",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read outputs <application> [output index] [flags]"
+  },
+  "read reports": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "report index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads reports",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific report:\ncartesi-rollups-cli read reports echo-dapp 10\n\n# Read all reports:\ncartesi-rollups-cli read reports echo-dapp\n\n# Read all reports with filter:\ncartesi-rollups-cli read reports echo-dapp --epoch-index 10 --input-index 10\n\n# Read all reports with pagination:\ncartesi-rollups-cli read reports echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter reports by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for reports",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter reports by input index (decimal or hex encoded)",
+     "flags": "--input-index string",
+     "long": "--input-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of reports to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of reports",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read reports <application> [report index] [flags]"
+  },
+  "read standing_changes": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "epoch index",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "tournament address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "transaction hash log index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads standing changes",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read one standing change by transaction hash and block log index:\ncartesi-rollups-cli read standing_changes echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 0xa24a91c7ce97fb16b2f679875966dc50f84747fd54e006763ed0dd702c260370 3\n\n# Read all standing changes for one tournament (includes each event's transaction hash and log index):\ncartesi-rollups-cli read standing_changes echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0\n\n# Read all standing changes with pagination:\ncartesi-rollups-cli read standing_changes echo-dapp 10 0x0073a8637d98649717bdc02ecb439c80aa8a10d0 --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for standing_changes",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of standing changes to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of standing changes",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read standing_changes <application> <epoch index> <tournament address> [transaction hash log index] [flags]"
+  },
+  "read tournaments": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads tournaments",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific tournament:\ncartesi-rollups-cli read tournaments echo-dapp 0x0073a8637d98649717bdc02ecb439c80aa8a10d0\n\n# Read all tournaments:\ncartesi-rollups-cli read tournaments echo-dapp\n\n# Read all tournaments with filter:\ncartesi-rollups-cli read tournaments echo-dapp --epoch-index 10 --level 10 --parent-tournament-address 0x95eac57f9d67c5e0f255d5a19eb5d3fd00cafa73 --parent-match-id-hash 0xdb99c9cdb2e2070a4e4e633c2e6874648dfe3971d14da843465b3d950df3dd19\n\n# Read all tournaments with pagination:\ncartesi-rollups-cli read tournaments echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter tournaments by epoch index (decimal or hex encoded)",
+     "flags": "--epoch-index string",
+     "long": "--epoch-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for tournaments",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter tournaments by level (decimal or hex encoded)",
+     "flags": "--level string",
+     "long": "--level",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of tournaments to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of tournaments",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter tournaments by parent match ID hash (hex encoded)",
+     "flags": "--parent-match-id-hash string",
+     "long": "--parent-match-id-hash",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter tournaments by parent tournament address (hex encoded)",
+     "flags": "--parent-tournament-address string",
+     "long": "--parent-tournament-address",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read tournaments <application> [address] [flags]"
+  },
+  "read withdrawals": {
+   "arguments": [
+    {
+     "name": "application",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "account index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Reads post-foreclosure withdrawal events",
+   "environment": [
+    {
+     "description": "JSON-RPC API URL",
+     "name": "CARTESI_JSONRPC_API_URL"
+    },
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    }
+   ],
+   "examples": "# Read specific withdrawal by account index:\ncartesi-rollups-cli read withdrawals echo-dapp 10\n\n# Read all withdrawals:\ncartesi-rollups-cli read withdrawals echo-dapp\n\n# Read all withdrawals with filter:\ncartesi-rollups-cli read withdrawals echo-dapp --account-index 10\n\n# Read all withdrawals with pagination:\ncartesi-rollups-cli read withdrawals echo-dapp --limit 10 --offset 10 --descending",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Use JSON-RPC API to retrieve data",
+     "flags": "--jsonrpc",
+     "long": "--jsonrpc",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "JSON-RPC endpoint string in the URL format",
+     "flags": "--jsonrpc-api-url string",
+     "long": "--jsonrpc-api-url",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Filter withdrawals by account index (decimal or hex encoded)",
+     "flags": "--account-index string",
+     "long": "--account-index",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Sort results in descending order",
+     "flags": "--descending",
+     "long": "--descending",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for withdrawals",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "50",
+     "description": "Maximum number of withdrawals to return",
+     "flags": "--limit uint",
+     "long": "--limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Starting point for the list of withdrawals",
+     "flags": "--offset uint",
+     "long": "--offset",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli read withdrawals <application> [account index] [flags]"
+  },
+  "refund": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": true,
+     "variadic": false
+    },
+    {
+     "name": "input-index",
+     "required": true,
+     "variadic": false
+    }
+   ],
+   "description": "Refund an unfinalized deposit from a foreclosed application",
+   "environment": [
+    {
+     "description": "Required only for an application name",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Ethereum HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "Signer authentication method",
+     "name": "CARTESI_AUTH_KIND"
+    },
+    {
+     "description": "",
+     "name": "CARTESI_AUTH_MNEMONIC"
+    },
+    {
+     "description": "",
+     "name": "CARTESI_AUTH_PRIVATE_KEY"
+    },
+    {
+     "description": "",
+     "name": "CARTESI_AUTH_AWS_KMS_KEY_ID"
+    },
+    {
+     "description": "Derived mnemonic account index",
+     "name": "CARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX"
+    }
+   ],
+   "examples": "# Export the complete input through the node JSON-RPC API:\ncartesi-rollups-cli read inputs echo-dapp 7 --jsonrpc | jq -er '.data.raw_data' > deposit-input.hex\n\n# Refund after the guardian has foreclosed the application:\ncartesi-rollups-cli refund echo-dapp 7 --input-file deposit-input.hex --yes --json",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for refund",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "File containing the complete 0x-prefixed InputAdded.input hex",
+     "flags": "--input-file string",
+     "long": "--input-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print the transaction hash, application address, and input index as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli refund <app-name-or-address> <input-index> [flags]"
+  },
+  "send": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "payload",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Sends a rollups input transaction to the ethereum provider",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    }
+   ],
+   "examples": "# Send the string \"hi\":\ncartesi-rollups-cli send echo-dapp \"hi\"\n\n# Send the string \"hi\" encoded as hex:\ncartesi-rollups-cli send echo-dapp 0x6869 --hex\n\n# Read from stdin:\necho \"hi\" | cartesi-rollups-cli send echo-dapp --yes\n\n# Skip confirmation prompt:\ncartesi-rollups-cli send echo-dapp \"hi\" --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for send",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Force interpretation of payload as hex.",
+     "flags": "-x, --hex",
+     "long": "--hex",
+     "short": "-x",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli send [app-name-or-address] [payload] [flags]"
+  },
+  "validate": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    },
+    {
+     "name": "output-index",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Validates a notice",
+   "environment": [
+    {
+     "description": "Database connection string",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    }
+   ],
+   "examples": "# Validates output with index 5:\ncartesi-rollups-cli validate echo-dapp 5\n\n# Validates output with index 3 using application address:\ncartesi-rollups-cli validate 0x1234567890123456789012345678901234567890 3",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for validate",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli validate [app-name-or-address] [output-index] [flags]"
+  },
+  "withdraw": {
+   "arguments": [
+    {
+     "name": "app-name-or-address",
+     "required": false,
+     "variadic": false
+    }
+   ],
+   "description": "Withdraw the funds of a single account from a foreclosed application",
+   "environment": [
+    {
+     "description": "Database connection (only when an app name is passed)",
+     "name": "CARTESI_DATABASE_CONNECTION"
+    },
+    {
+     "description": "Blockchain HTTP endpoint",
+     "name": "CARTESI_BLOCKCHAIN_HTTP_ENDPOINT"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_MNEMONIC"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_PRIVATE_KEY"
+    },
+    {
+     "description": "signer",
+     "name": "CARTESI_AUTH_AWS_KMS_KEY_ID"
+    },
+    {
+     "description": "derived account index (mnemonic auth)",
+     "name": "CARTESI_AUTH_MNEMONIC_ACCOUNT_INDEX"
+    }
+   ],
+   "examples": "# Withdraw one account from a foreclosed application:\ncartesi-rollups-cli withdraw echo-dapp --proof-file ./account-proof.json\n\n# Skip the confirmation prompt:\ncartesi-rollups-cli withdraw echo-dapp --proof-file ./account-proof.json --yes",
+   "global_options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "Blockchain HTTP endpoint",
+     "flags": "--blockchain-http-endpoint string",
+     "long": "--blockchain-http-endpoint",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Database connection string in the URL format",
+     "flags": "--database-connection string",
+     "long": "--database-connection",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Transaction gas limit. Zero estimates gas; a nonzero value skips estimation.",
+     "flags": "--gas-limit uint",
+     "long": "--gas-limit",
+     "short": null,
+     "takes_value": true,
+     "value": "<uint>",
+     "value_required": true,
+     "value_type": "uint"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "verbose output",
+     "flags": "-v, --verbose",
+     "long": "--verbose",
+     "short": "-v",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "options": [
+    {
+     "choices": null,
+     "default": null,
+     "description": "help for withdraw",
+     "flags": "-h, --help",
+     "long": "--help",
+     "short": "-h",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Print result as JSON",
+     "flags": "--json",
+     "long": "--json",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Return after broadcast without checking execution success",
+     "flags": "--no-wait",
+     "long": "--no-wait",
+     "short": null,
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Path to the JSON account proof file emitted by the proof generation tool",
+     "flags": "--proof-file string",
+     "long": "--proof-file",
+     "short": null,
+     "takes_value": true,
+     "value": "<string>",
+     "value_required": true,
+     "value_type": "string"
+    },
+    {
+     "choices": null,
+     "default": "2m0s",
+     "description": "Maximum time to wait for a mined receipt",
+     "flags": "--wait-timeout duration",
+     "long": "--wait-timeout",
+     "short": null,
+     "takes_value": true,
+     "value": "<duration>",
+     "value_required": true,
+     "value_type": "duration"
+    },
+    {
+     "choices": null,
+     "default": null,
+     "description": "Skip confirmation prompt",
+     "flags": "-y, --yes",
+     "long": "--yes",
+     "short": "-y",
+     "takes_value": false,
+     "value": null,
+     "value_required": false,
+     "value_type": "bool"
+    }
+   ],
+   "subcommands": [],
+   "usage": "cartesi-rollups-cli withdraw [app-name-or-address] [flags]"
+  }
+ },
+ "format": "cobra",
+ "version": "v2.0.0-alpha.14"
+}

@@ -1,0 +1,97 @@
+{
+ "abi": [
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract Authority",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "name": "AuthorityCreated",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateAuthorityAddress",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "_salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "newAuthority",
+   "outputs": [
+    {
+     "internalType": "contract Authority",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_authorityOwner",
+     "type": "address"
+    }
+   ],
+   "name": "newAuthority",
+   "outputs": [
+    {
+     "internalType": "contract Authority",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "contract": "AuthorityFactory",
+ "method_identifiers": {
+  "calculateAuthorityAddress(address,bytes32)": "0x009c5784",
+  "newAuthority(address)": "0xb3a51b84",
+  "newAuthority(address,bytes32)": "0x5a3f27d3"
+ },
+ "source": "rollups_npm"
+}

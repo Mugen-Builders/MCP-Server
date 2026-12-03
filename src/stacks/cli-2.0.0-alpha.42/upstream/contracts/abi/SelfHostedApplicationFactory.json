@@ -1,0 +1,293 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IAuthorityFactory",
+     "name": "authorityFactory",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IApplicationFactory",
+     "name": "applicationFactory",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "calculateAddresses",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "application",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "authorityOwner",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "templateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "salt",
+     "type": "bytes32"
+    }
+   ],
+   "name": "deployContracts",
+   "outputs": [
+    {
+     "internalType": "contract IApplication",
+     "name": "application",
+     "type": "address"
+    },
+    {
+     "internalType": "contract IAuthority",
+     "name": "authority",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getApplicationFactory",
+   "outputs": [
+    {
+     "internalType": "contract IApplicationFactory",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getAuthorityFactory",
+   "outputs": [
+    {
+     "internalType": "contract IAuthorityFactory",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "components": [
+      {
+       "internalType": "address",
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2LeavesPerAccount",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint8",
+       "name": "log2MaxNumOfAccounts",
+       "type": "uint8"
+      },
+      {
+       "internalType": "uint64",
+       "name": "accountsDriveStartIndex",
+       "type": "uint64"
+      },
+      {
+       "internalType": "contract IWithdrawalOutputBuilder",
+       "name": "withdrawalOutputBuilder",
+       "type": "address"
+      }
+     ],
+     "internalType": "struct WithdrawalConfig",
+     "name": "withdrawalConfig",
+     "type": "tuple"
+    }
+   ],
+   "name": "InvalidWithdrawalConfig",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroEpochLength",
+   "type": "error"
+  }
+ ],
+ "contract": "SelfHostedApplicationFactory",
+ "method_identifiers": {
+  "calculateAddresses(address,uint256,uint256,bytes32,address,(address,uint8,uint8,uint64,address),bytes32)": "0x888d6843",
+  "deployContracts(address,uint256,uint256,bytes32,address,(address,uint8,uint8,uint64,address),bytes32)": "0xa71fe0b1",
+  "getApplicationFactory()": "0xe63d50ff",
+  "getAuthorityFactory()": "0x75689f83",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

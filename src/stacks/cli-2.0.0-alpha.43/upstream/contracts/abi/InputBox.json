@@ -1,0 +1,237 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "payload",
+     "type": "bytes"
+    }
+   ],
+   "name": "addInput",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "inputHash",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getDeploymentBlockNumber",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "index",
+     "type": "uint256"
+    }
+   ],
+   "name": "getInputHash",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getNumberOfInputs",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "version",
+   "outputs": [
+    {
+     "internalType": "uint64",
+     "name": "major",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "minor",
+     "type": "uint64"
+    },
+    {
+     "internalType": "uint64",
+     "name": "patch",
+     "type": "uint64"
+    },
+    {
+     "internalType": "string",
+     "name": "preRelease",
+     "type": "string"
+    },
+    {
+     "internalType": "string",
+     "name": "buildMetadata",
+     "type": "string"
+    }
+   ],
+   "stateMutability": "pure",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "index",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes",
+     "name": "input",
+     "type": "bytes"
+    }
+   ],
+   "name": "InputAdded",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationForeclosed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "error",
+     "type": "bytes"
+    }
+   ],
+   "name": "ApplicationReverted",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "IllformedApplicationReturnData",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "inputBox",
+     "type": "address"
+    }
+   ],
+   "name": "InputBoxNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "inputLength",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "maxInputLength",
+     "type": "uint256"
+    }
+   ],
+   "name": "InputTooLarge",
+   "type": "error"
+  }
+ ],
+ "contract": "InputBox",
+ "method_identifiers": {
+  "addInput(address,bytes)": "0x1789cd63",
+  "getDeploymentBlockNumber()": "0xb3a1acd8",
+  "getInputHash(address,uint256)": "0x677087c9",
+  "getNumberOfInputs(address)": "0x61a93c87",
+  "version()": "0x54fd4d50"
+ },
+ "source": "contracts_artifacts"
+}

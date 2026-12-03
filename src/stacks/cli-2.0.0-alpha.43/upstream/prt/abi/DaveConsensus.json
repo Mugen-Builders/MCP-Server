@@ -1,0 +1,1087 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "contract ITournamentFactory",
+     "name": "tournamentFactory",
+     "type": "address"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "initialMachineStateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "sentryManager",
+     "type": "address"
+    },
+    {
+     "internalType": "address[]",
+     "name": "sentries",
+     "type": "address[]"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    }
+   ],
+   "name": "acceptStagedTournamentResult",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "canAcceptStagedTournamentResult",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "isTournamentResultStaged",
+     "type": "bool"
+    },
+    {
+     "internalType": "bool",
+     "name": "doAllSentriesAgreeWithStagedTournamentResult",
+     "type": "bool"
+    },
+    {
+     "internalType": "bool",
+     "name": "isClaimStagingPeriodOver",
+     "type": "bool"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "stagedPostEpochMachineStateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "stagedPostEpochOutputsMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "canStageTournamentResult",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "isFinished",
+     "type": "bool"
+    },
+    {
+     "internalType": "bool",
+     "name": "isTournamentFailed",
+     "type": "bool"
+    },
+    {
+     "internalType": "bool",
+     "name": "isTournamentResultStaged",
+     "type": "bool"
+    },
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "Tree.Node",
+     "name": "winnerCommitment",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "winnerPostEpochMachineStateHash",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getApplicationContract",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getClaimStagingPeriod",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getCurrentSealedEpoch",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "inputIndexLowerBound",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "inputIndexUpperBound",
+     "type": "uint256"
+    },
+    {
+     "internalType": "contract ITournament",
+     "name": "tournament",
+     "type": "address"
+    },
+    {
+     "internalType": "bool",
+     "name": "isTournamentResultStaged",
+     "type": "bool"
+    },
+    {
+     "internalType": "uint256",
+     "name": "stagingBlockNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "stagedPostEpochMachineStateHash",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "stagedPostEpochOutputsMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getDeploymentBlockNumber",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getInputBox",
+   "outputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "getLastFinalizedMachineMerkleRoot",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getNumberOfSentries",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    }
+   ],
+   "name": "getSentryById",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "postEpochMachineStateHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "getSentryClaimCount",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "sentry",
+     "type": "address"
+    }
+   ],
+   "name": "getSentryId",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getSentryManager",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getTournamentFactory",
+   "outputs": [
+    {
+     "internalType": "contract ITournamentFactory",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    }
+   ],
+   "name": "hasSentryClaimedInEpoch",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "isOutputsMerkleRootValid",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "inputIndexWithinEpoch",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes",
+     "name": "input",
+     "type": "bytes"
+    }
+   ],
+   "name": "provideMerkleRootOfInput",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "currentSentry",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "newSentry",
+     "type": "address"
+    }
+   ],
+   "name": "rotateSentry",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "components": [
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "iflagsYProof",
+       "type": "tuple"
+      },
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "htifTohostProof",
+       "type": "tuple"
+      },
+      {
+       "components": [
+        {
+         "internalType": "bytes32",
+         "name": "dataBlock",
+         "type": "bytes32"
+        },
+        {
+         "internalType": "bytes32[]",
+         "name": "siblings",
+         "type": "bytes32[]"
+        }
+       ],
+       "internalType": "struct LeafProof",
+       "name": "txBufferProof",
+       "type": "tuple"
+      }
+     ],
+     "internalType": "struct MachineValidityProof",
+     "name": "proof",
+     "type": "tuple"
+    }
+   ],
+   "name": "stageTournamentResult",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "Machine.Hash",
+     "name": "postEpochMachineStateHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "submitSentryClaim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes4",
+     "name": "interfaceId",
+     "type": "bytes4"
+    }
+   ],
+   "name": "supportsInterface",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "inputIndex",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "name": "wasInputFinalized",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": false,
+     "internalType": "contract IInputBox",
+     "name": "inputBox",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract ITournamentFactory",
+     "name": "tournamentFactory",
+     "type": "address"
+    }
+   ],
+   "name": "ConsensusCreation",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "inputIndexLowerBound",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "inputIndexUpperBound",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "Machine.Hash",
+     "name": "initialMachineStateHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "outputsMerkleRoot",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "contract ITournament",
+     "name": "tournament",
+     "type": "address"
+    }
+   ],
+   "name": "EpochSealed",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "Machine.Hash",
+     "name": "stagedPostEpochMachineStateHash",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "bytes32",
+     "name": "stagedPostEpochOutputsMerkleRoot",
+     "type": "bytes32"
+    }
+   ],
+   "name": "EpochStaged",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "sentry",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "Machine.Hash",
+     "name": "postEpochMachineStateHash",
+     "type": "bytes32"
+    }
+   ],
+   "name": "SentryClaim",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "oldSentry",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "newSentry",
+     "type": "address"
+    }
+   ],
+   "name": "SentryRotation",
+   "type": "event"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationForeclosed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "expected",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "received",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationMismatch",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    }
+   ],
+   "name": "ApplicationNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "error",
+     "type": "bytes"
+    }
+   ],
+   "name": "ApplicationReverted",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "caller",
+     "type": "address"
+    }
+   ],
+   "name": "CallerIsNotSentry",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "caller",
+     "type": "address"
+    }
+   ],
+   "name": "CallerIsNotSentryManager",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "nonSentry",
+     "type": "address"
+    }
+   ],
+   "name": "CannotRotateNonSentry",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "numberOfBlocksAfterStaging",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "claimStagingPeriod",
+     "type": "uint256"
+    }
+   ],
+   "name": "ClaimStagingPeriodNotOverYet",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "log2DataBlockSize",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "maxLog2DataBlockSize",
+     "type": "uint256"
+    }
+   ],
+   "name": "DataBlockTooLarge",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "driveSize",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "dataSize",
+     "type": "uint256"
+    }
+   ],
+   "name": "DriveSmallerThanData",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "log2DriveSize",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "log2DataBlockSize",
+     "type": "uint256"
+    }
+   ],
+   "name": "DriveSmallerThanDataBlock",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "log2DriveSize",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "maxLog2DriveSize",
+     "type": "uint256"
+    }
+   ],
+   "name": "DriveTooLarge",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "sentry",
+     "type": "address"
+    }
+   ],
+   "name": "DuplicatedSentryAddress",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "appContract",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "data",
+     "type": "bytes"
+    }
+   ],
+   "name": "IllformedApplicationReturnData",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "received",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "actual",
+     "type": "uint256"
+    }
+   ],
+   "name": "IncorrectEpochNumber",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "inputBox",
+     "type": "address"
+    }
+   ],
+   "name": "InputBoxNotDeployed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "bytes32",
+     "name": "fromReceivedInput",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "fromInputBox",
+     "type": "bytes32"
+    }
+   ],
+   "name": "InputHashMismatch",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidMachineMerkleProof",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "nodeIndex",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "height",
+     "type": "uint256"
+    }
+   ],
+   "name": "InvalidNodeIndex",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidPostEpochMachineHtifTohostRegister",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidPostEpochMachineIflagsYRegister",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "InvalidSiblingsArrayLength",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "epochNumber",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "sentryId",
+     "type": "uint256"
+    }
+   ],
+   "name": "SentryAlreadyClaimed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TournamentFailedNoWinner",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TournamentNotFinishedYet",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TournamentResultAlreadyStaged",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TournamentResultNotStaged",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "stackDepth",
+     "type": "uint256"
+    }
+   ],
+   "name": "UnexpectedFinalStackDepth",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroSentryAddress",
+   "type": "error"
+  }
+ ],
+ "contract": "DaveConsensus",
+ "method_identifiers": {
+  "acceptStagedTournamentResult(uint256)": "0x592b96c4",
+  "canAcceptStagedTournamentResult()": "0xab36a12e",
+  "canStageTournamentResult()": "0x5c2694fd",
+  "getApplicationContract()": "0xc050be00",
+  "getClaimStagingPeriod()": "0xa04c6564",
+  "getCurrentSealedEpoch()": "0x1239acd9",
+  "getDeploymentBlockNumber()": "0xb3a1acd8",
+  "getInputBox()": "0x00aace9a",
+  "getLastFinalizedMachineMerkleRoot(address)": "0x5ac9cfbf",
+  "getNumberOfSentries()": "0xf2f0143d",
+  "getSentryById(uint256)": "0x50c8378d",
+  "getSentryClaimCount(uint256,bytes32)": "0x47d309f7",
+  "getSentryId(address)": "0x8bb6ae16",
+  "getSentryManager()": "0x0c2f5d7c",
+  "getTournamentFactory()": "0x813a1aaf",
+  "hasSentryClaimedInEpoch(uint256,uint256)": "0xb55832c6",
+  "isOutputsMerkleRootValid(address,bytes32)": "0xe5cc8664",
+  "provideMerkleRootOfInput(uint256,bytes)": "0x7a96f480",
+  "rotateSentry(address,address)": "0xbf4e5230",
+  "stageTournamentResult(uint256,((bytes32,bytes32[]),(bytes32,bytes32[]),(bytes32,bytes32[])))": "0xc1dd774d",
+  "submitSentryClaim(uint256,bytes32)": "0x9dab5b26",
+  "supportsInterface(bytes4)": "0x01ffc9a7",
+  "wasInputFinalized(address,uint256,uint256)": "0x2b73ad31"
+ },
+ "source": "prt_artifacts"
+}

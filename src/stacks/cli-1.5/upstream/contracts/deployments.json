@@ -1,0 +1,1095 @@
+{
+ "chains": {
+  "1": {
+   "checked_at_block": 26527352,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Ethereum mainnet"
+  },
+  "10": {
+   "checked_at_block": 160217011,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "OP mainnet"
+  },
+  "11155111": {
+   "checked_at_block": 12242815,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Ethereum Sepolia"
+  },
+  "11155420": {
+   "checked_at_block": 52115133,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "OP Sepolia"
+  },
+  "31337": {
+   "checked_against": "devnet state from source 'sdk_state'",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "TestMultiToken": {
+     "address": "0x04d724738873CB6a86328D2EbAEb2079D715e61e",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "TestNFT": {
+     "address": "0xc6582A9b48F211Fa8c2B5b16CB615eC39bcA653B",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "TestToken": {
+     "address": "0x92C6bcA388E99d6B304f1Af3c3Cd749Ff0b591e2",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "sdk_localhost"
+     ]
+    }
+   },
+   "name": "Devnet (cartesi run, CLI 1.5)"
+  },
+  "42161": {
+   "checked_at_block": 528813153,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Arbitrum One"
+  },
+  "421614": {
+   "checked_at_block": 333877047,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Arbitrum Sepolia"
+  },
+  "8453": {
+   "checked_at_block": 64212136,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Base mainnet"
+  },
+  "84532": {
+   "checked_at_block": 65554680,
+   "checked_on": "2026-11-30",
+   "contracts": {
+    "AuthorityFactory": {
+     "address": "0xf26a5b278C25D8D41A136d22Ad719EACEd9c3e63",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "AuthorityHistoryPairFactory": {
+     "address": "0x3890A047Cf9Af60731E80B2105362BbDCD70142D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "Bitmask": {
+     "address": "0xF5B2d8c81cDE4D6238bBf20D3D77DB37df13f735",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiDAppFactory": {
+     "address": "0x7122cd1221C20892234186facfE8615e6743Ab02",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "CartesiMathV2": {
+     "address": "0xB634F716BEd5Dd5A2b9a91C92474C499e50Cb27D",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "DAppAddressRelay": {
+     "address": "0xF5DE34d6BbC0446E2a45719E718efEbaaE179daE",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155BatchPortal": {
+     "address": "0xedB53860A6B52bbb7561Ad596416ee9965B055Aa",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC1155SinglePortal": {
+     "address": "0x7CFB0193Ca87eB6e48056885E026552c3A941FC4",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC20Portal": {
+     "address": "0x9C21AEb2093C32DDbC53eEF24B873BDCd1aDa1DB",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "ERC721Portal": {
+     "address": "0x237F8DD094C0e47f4236f12b4Fa01d6Dae89fb87",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "EtherPortal": {
+     "address": "0xFfdbe43d4c855BF7e0f105c400A50857f53AB044",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "HistoryFactory": {
+     "address": "0x1f158b5320BBf677FdA89F9a438df99BbE560A26",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "InputBox": {
+     "address": "0x59b22D57D4f067708AB0c00552767405926dc768",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "MerkleV2": {
+     "address": "0x33436035441927Df1a73FE3AAC5906854632e53d",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "SelfHostedApplicationFactory": {
+     "address": "0x9E32e06Fd23675b2DF8eA8e6b0A25c3DF6a60AbC",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    },
+    "UnrolledCordic": {
+     "address": "0x3F8FdcD1B0F421D817BF58C96b7C91B98100B450",
+     "code": true,
+     "sources": [
+      "rollups_npm"
+     ]
+    }
+   },
+   "name": "Base Sepolia"
+  }
+ }
+}

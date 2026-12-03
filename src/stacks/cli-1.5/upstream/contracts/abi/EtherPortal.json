@@ -1,0 +1,57 @@
+{
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "_inputBox",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "EtherTransferFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "_dapp",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes",
+     "name": "_execLayerData",
+     "type": "bytes"
+    }
+   ],
+   "name": "depositEther",
+   "outputs": [],
+   "stateMutability": "payable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "getInputBox",
+   "outputs": [
+    {
+     "internalType": "contract IInputBox",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  }
+ ],
+ "contract": "EtherPortal",
+ "method_identifiers": {
+  "depositEther(address,bytes)": "0x938c054f",
+  "getInputBox()": "0x00aace9a"
+ },
+ "source": "rollups_npm"
+}

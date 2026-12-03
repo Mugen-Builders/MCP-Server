@@ -1,0 +1,40 @@
+name: Stack manifests
+
+# Re-runs scripts/sync_release.py in --check mode: every upstream artifact is downloaded again, the CLI help is
+# re-captured in throwaway containers, and the result must be byte-identical to what is committed. On-chain code
+# checks are taken from the committed deployments.json (refresh them with --recheck-chain locally).
+
+on:
+  pull_request:
+    paths:
+      - "src/stacks/**"
+      - "scripts/sync_release.py"
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-check:
+    name: Manifests match upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+          enable-cache: true
+
+      - name: Install (locked)
+        run: uv sync --locked --python 3.12
+
+      - name: Sync check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run python scripts/sync_release.py --all --check

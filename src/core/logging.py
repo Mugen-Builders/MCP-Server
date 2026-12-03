@@ -19,7 +19,7 @@ def configure_logging() -> None:
     root = logging.getLogger()
     root.setLevel(level)
 
-    # FastMCP installs a RichHandler at import time which wraps long messages across
+    # The MCP SDK may install a RichHandler at import time, which wraps long messages across
     # multiple lines — unreadable in log aggregators like Fly.io. Clear all existing
     # handlers and replace with a single plain StreamHandler.
     for h in root.handlers[:]:

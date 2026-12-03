@@ -1,0 +1,57 @@
+{
+ "files": {
+  "upstream/cli/address-book.json": "7b6c60d908769de249a90fbcedc05b258a061fbd2293a7e078d408717a2bcd3c",
+  "upstream/cli/commands.json": "c2a9966f8800e6d19b041a156d19c8111c217e260d05b1170afac8fe5d9d9e9e",
+  "upstream/contracts/abi/Authority.json": "47e2c1aa870422365577d36913c9e435ee06ba98db032a0f6be403b4b94010b3",
+  "upstream/contracts/abi/AuthorityFactory.json": "13ef151f98638b6e6cadd2dc85320b11f68b437fa1acb42b7821d3a76f9c49c3",
+  "upstream/contracts/abi/AuthorityHistoryPairFactory.json": "791b0d21bd410bc06dfeb674af926d0c9b469ee37f999a740074d7cb7be22b47",
+  "upstream/contracts/abi/CartesiDApp.json": "09d5e2ddb5914206f347a5ca186f5bf75150f8be3f764f53e06569659e309fa5",
+  "upstream/contracts/abi/CartesiDAppFactory.json": "3fb4c12f83c1a8f4ea7e81c325f4db99525a9bed3d9a5fb63aef69d52b476cb9",
+  "upstream/contracts/abi/DAppAddressRelay.json": "100d63cc32c6cf2acf91f2aa978391fa6cc52feef6f5b6eb7d545e6be9b1b534",
+  "upstream/contracts/abi/ERC1155BatchPortal.json": "3ef131a0d1af9595de1cad4bb131abdd150f9e13e169ba10340da3ec51a53ce8",
+  "upstream/contracts/abi/ERC1155SinglePortal.json": "853c863f7469b5ced8f0fd6f235dc6f3b601941ef4e5affa8921b5d2a2b83a79",
+  "upstream/contracts/abi/ERC20Portal.json": "d412605695ea4b4fa08f44571a621fd4936c49a821980de7051a0babe653696f",
+  "upstream/contracts/abi/ERC721Portal.json": "3877aadbb7fc4417abc08c451a185cdd088327f8c665fbeba4795c67a0004fee",
+  "upstream/contracts/abi/EtherPortal.json": "a59bd0ab0af585c2015ec60f03141b5672a264fbe818a5ece03ac1578386eb4c",
+  "upstream/contracts/abi/IERC1155.json": "3305120ba6f8ea4f1741e96fb400734de1f1a1bfb10a78b48bf6b48f2f694298",
+  "upstream/contracts/abi/IERC20.json": "980233a2e5001c9d9e526cabd59b0afab757005b8c5363b2dffa2d50260d6e5c",
+  "upstream/contracts/abi/IERC721.json": "ff2f029b8fb63130530eeb60b15bb3de3950812af21ab99c9024cfe918adc3d7",
+  "upstream/contracts/abi/InputBox.json": "618766298a3c40a68f9a49e86c0b2f15dd0601e0fad5cd2b3f6e03e48ba914f3",
+  "upstream/contracts/abi/SelfHostedApplicationFactory.json": "bd1bfc3a6bae1777a15a297de962faca0d6fcdf9478777ab7e5dac33a5bcd773",
+  "upstream/contracts/deployments.json": "29faa0b33e6a074e81d5a75a4cc67deb00d9e9dfb8f8ca21550ec112bceb36fd",
+  "upstream/devnet/abi/TestMultiToken.json": "e76fcabea2f0d4ee4554db1cdeda7ef9009c189071d4d74677d9629836323796",
+  "upstream/devnet/abi/TestNFT.json": "813e4ae1721bc4bdba764c751e13d1e2167dfa2d7dc6027ff719e2c36e3bb439",
+  "upstream/devnet/abi/TestToken.json": "37afff0180801292c53af563c2cbd7a387f4ffebd67976088de2c2e2828ec906",
+  "upstream/node/schema.graphql": "bc2b782be78c0dd7ef4a8b5c23c0c7722d9c8614e6461c0ec86474d832dc2050"
+ },
+ "schema_version": 1,
+ "sources": {
+  "cli": {
+   "bytes": 49235,
+   "sha256": "2784f62fbb458c0b1d6cf99396fbbaa7be561e27849822944ba58974e7f44e9b",
+   "url": "https://registry.npmjs.org/@cartesi/cli/-/cli-1.5.0.tgz"
+  },
+  "node_graphql": {
+   "bytes": 7641,
+   "sha256": "bc2b782be78c0dd7ef4a8b5c23c0c7722d9c8614e6461c0ec86474d832dc2050",
+   "url": "https://github.com/cartesi/rollups-node/releases/download/v1.5.1/schema.graphql"
+  },
+  "rollups_npm": {
+   "bytes": 1154923,
+   "sha256": "b4e33057cd3c3b976864b1947d94b5822f684a0ea4d945794404dd289b3ebdc4",
+   "url": "https://registry.npmjs.org/@cartesi/rollups/-/rollups-1.4.0.tgz"
+  },
+  "sdk_localhost": {
+   "bytes": 80047,
+   "sha256": "dbf7194fc093749550a1adbc9a1b845cabb8fb78f48548326eca0e234e72ef3e",
+   "url": "docker://cartesi/sdk:0.10.0@sha256:3f8568f89b28a835bf9901f725a413a350b8e742f56135fd7d7f511d75656d0e/usr/share/cartesi/localhost.json"
+  },
+  "sdk_state": {
+   "bytes": 3246973,
+   "sha256": "32ea3e1b563f87ee272f53a3b3e85dc53a85d7ff87ce5e0fc4e00fca4fa7434d",
+   "url": "docker://cartesi/sdk:0.10.0@sha256:3f8568f89b28a835bf9901f725a413a350b8e742f56135fd7d7f511d75656d0e/usr/share/cartesi/anvil_state.json"
+  }
+ },
+ "stack": "cli-1.5",
+ "upstream_sha256": "affcf655de38afa9f0e4c2ba4010469057fbb145e36506e1919e9dfe82535a41"
+}
